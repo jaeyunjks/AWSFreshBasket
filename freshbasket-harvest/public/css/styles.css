@@ -1,0 +1,149 @@
+:root {
+  --oat-cream: #f6efe3;
+  --deep-olive: #2f4b2d;
+  --butter-cream: #fff8ec;
+  --walnut: #4a3828;
+  --soft-border: #e2d3bc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  color: var(--walnut);
+  background: var(--oat-cream);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--deep-olive);
+  margin-top: 0;
+}
+
+.container {
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+}
+
+.site-header,
+.site-footer {
+  background: #f1e8d8;
+  border-bottom: 1px solid var(--soft-border);
+}
+
+.site-footer {
+  border-top: 1px solid var(--soft-border);
+  border-bottom: none;
+  margin-top: 2rem;
+  padding: 1rem 0;
+}
+
+.nav-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.brand {
+  color: var(--deep-olive);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav,
+.admin-nav {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.main-nav a,
+.admin-nav a {
+  text-decoration: none;
+  color: var(--walnut);
+  background: var(--butter-cream);
+  border: 1px solid var(--soft-border);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.page-wrap {
+  padding: 1.5rem 0;
+}
+
+.card {
+  background: var(--butter-cream);
+  border: 1px solid var(--soft-border);
+  border-radius: 16px;
+  padding: 1.2rem;
+  box-shadow: 0 8px 24px rgba(82, 61, 39, 0.08);
+}
+
+.btn {
+  display: inline-block;
+  background: var(--deep-olive);
+  color: #fff;
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #7a6a56;
+}
+
+.inline-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stack-sm {
+  margin-top: 0.75rem;
+}
+
+.produce-list,
+.request-grid,
+.metrics-grid {
+  margin: 1rem 0;
+  padding: 0;
+}
+
+.produce-list {
+  padding-left: 1.2rem;
+}
+
+.request-grid,
+.metrics-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.request-card,
+.metric-card {
+  background: #fffdf8;
+  border: 1px solid var(--soft-border);
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+
+select {
+  border: 1px solid var(--soft-border);
+  border-radius: 8px;
+  padding: 0.4rem;
+  background: #fff;
+}

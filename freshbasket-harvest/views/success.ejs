@@ -1,0 +1,13 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="card">
+  <h1>Request Submitted</h1>
+  <p>Your placeholder request was created successfully.</p>
+  <p><strong>Request ID:</strong> <%= requestId %></p>
+  <div class="inline-actions">
+    <a class="btn" href="/my-requests">View My Requests</a>
+    <a class="btn btn-secondary" href="/builder">Build Another Box</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

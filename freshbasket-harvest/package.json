@@ -1,0 +1,24 @@
+{
+  "name": "freshbasket-harvest",
+  "version": "1.0.0",
+  "description": "FreshBasket Harvest Box Builder technical foundation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "ejs",
+    "mysql",
+    "aws-elastic-beanstalk"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mysql2": "^3.15.3"
+  }
+}

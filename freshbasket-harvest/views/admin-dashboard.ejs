@@ -1,0 +1,17 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="card">
+  <h1>Admin Dashboard</h1>
+  <p>Placeholder metrics panel for operations overview.</p>
+
+  <%- include('partials/adminNav') %>
+
+  <div class="metrics-grid">
+    <article class="metric-card"><h2>Total Requests</h2><p><%= metrics.totalRequests %></p></article>
+    <article class="metric-card"><h2>Pending Review</h2><p><%= metrics.pendingReview %></p></article>
+    <article class="metric-card"><h2>Preparing Boxes</h2><p><%= metrics.preparingBoxes %></p></article>
+    <article class="metric-card"><h2>Completed Boxes</h2><p><%= metrics.completedBoxes %></p></article>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

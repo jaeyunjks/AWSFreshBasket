@@ -1,0 +1,18 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="card">
+  <h1>My Requests</h1>
+  <p>Mock request cards for customer request history.</p>
+
+  <div class="request-grid">
+    <% requests.forEach(function(request) { %>
+      <article class="request-card">
+        <h2>Request #<%= request.id %></h2>
+        <p>Customer: <%= request.customer %></p>
+        <p>Status: <strong><%= request.status %></strong></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

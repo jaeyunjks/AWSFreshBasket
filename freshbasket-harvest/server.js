@@ -1,0 +1,39 @@
+const path = require('path');
+const express = require('express');
+const dotenv = require('dotenv');
+
+const customerRoutes = require('./routes/customerRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.use('/', customerRoutes);
+app.use('/admin', adminRoutes);
+
+app.use((req, res) => {
+  res.status(404).render('404', {
+    pageTitle: 'Page Not Found',
+    message: 'The page you requested could not be found.'
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render('500', {
+    pageTitle: 'Server Error',
+    message: 'Something went wrong. Please try again later.'
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`FreshBasket Harvest running on http://localhost:${PORT}`);
+});

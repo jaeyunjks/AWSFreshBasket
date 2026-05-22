@@ -1,0 +1,18 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="card">
+  <h1>Harvest Box Builder</h1>
+  <p>Use this placeholder to preview produce options before full UI integration.</p>
+
+  <ul class="produce-list">
+    <% produceItems.forEach(function(item) { %>
+      <li><%= item %></li>
+    <% }) %>
+  </ul>
+
+  <form action="/requests" method="post" class="stack-sm">
+    <button type="submit" class="btn">Submit Placeholder Request</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

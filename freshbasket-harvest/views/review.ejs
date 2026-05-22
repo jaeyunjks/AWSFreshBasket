@@ -1,0 +1,14 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="card">
+  <h1>Review Your Harvest Box</h1>
+  <p>Placeholder review summary before request submission.</p>
+  <ul class="produce-list">
+    <% selectedItems.forEach(function(item) { %>
+      <li><%= item %></li>
+    <% }) %>
+  </ul>
+  <a class="btn" href="/builder">Back to Builder</a>
+</section>
+
+<%- include('partials/footer') %>

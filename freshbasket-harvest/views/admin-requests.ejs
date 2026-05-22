@@ -1,0 +1,30 @@
+<%- include('partials/header', { pageTitle }) %>
+
+<section class="card">
+  <h1>Manage Box Requests</h1>
+  <p>Mock request rows with placeholder status update actions.</p>
+
+  <%- include('partials/adminNav') %>
+
+  <div class="request-grid">
+    <% requests.forEach(function(request) { %>
+      <article class="request-card">
+        <h2>Request #<%= request.id %></h2>
+        <p>Customer: <%= request.customer %></p>
+        <p>Items: <%= request.items.join(', ') %></p>
+        <p>Current Status: <strong><%= request.status %></strong></p>
+
+        <form action="/admin/requests/<%= request.id %>/status" method="post" class="inline-actions">
+          <select name="status">
+            <option>Pending Review</option>
+            <option>Preparing Boxes</option>
+            <option>Completed Boxes</option>
+          </select>
+          <button type="submit" class="btn">Update Status</button>
+        </form>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
