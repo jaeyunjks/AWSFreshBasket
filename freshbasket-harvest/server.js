@@ -1,7 +1,9 @@
 const path = require('path');
 const express = require('express');
 const dotenv = require('dotenv');
+const session = require('express-session');
 
+const authRoutes = require('./routes/authRoutes');
 const customerRoutes = require('./routes/customerRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
@@ -16,6 +18,27 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use(
+  session({
+    name: 'freshbasket.sid',
+    secret: process.env.SESSION_SECRET || 'freshbasket-demo-secret',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      maxAge: 1000 * 60 * 60 * 8
+    }
+  })
+);
+
+app.use((req, res, next) => {
+  res.locals.currentUser = req.session?.user || null;
+  res.locals.isAdmin = req.session?.user?.role === 'admin';
+  res.locals.isCustomer = req.session?.user?.role === 'customer';
+  next();
+});
+
+app.use('/', authRoutes);
 app.use('/', customerRoutes);
 app.use('/admin', adminRoutes);
 

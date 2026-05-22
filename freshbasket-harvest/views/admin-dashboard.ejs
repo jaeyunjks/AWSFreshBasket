@@ -128,16 +128,22 @@
         <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Reports</a>
       </nav>
     </div>
-    <div class="flex items-center gap-6">
-      <div class="relative hidden lg:block">
-        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-        <input class="pl-10 pr-4 py-2 bg-surface-container-low border border-border-soft rounded-lg focus:ring-primary focus:border-primary text-body-md" placeholder="Search orders..." type="text"/>
-      </div>
-      <div class="flex items-center gap-4">
-        <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">notifications</span>
-        <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">settings</span>
-        <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
-          <img alt="Operations Manager Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzGkhz5zUpcZgA2hQgE1qChwBq6debtWMFiKzcumNPCkJM_3gPAErJx3Nz9JxgBq3UWjUOuqgkmBj5tGhB5uttb-qn6Y1NLub5NqL5ccCDQ_6hSU-n6PbU8osujGVlerjEBM7F0fbPbuj8FAG33pQdovWpvjbDKiRGHD0_AuIZBglOiVRl6BB9LKOCv6AimUO4fwjlx_TUYvHggX0N2YN1u4nKhOWxX_4sO-ei8vVosMETvR4EyjdcWwhDKN1TRAP1fmEl5_FwIdho"/>
+      <div class="flex items-center gap-6">
+        <div class="relative hidden lg:block">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+          <input class="pl-10 pr-4 py-2 bg-surface-container-low border border-border-soft rounded-lg focus:ring-primary focus:border-primary text-body-md" placeholder="Search orders..." type="text"/>
+        </div>
+        <div class="flex items-center gap-4">
+          <% if (currentUser) { %>
+            <span class="rounded-full border border-border-soft bg-surface px-3 py-1 text-[11px] text-text-muted"><%= currentUser.email %> · <%= currentUser.role %></span>
+            <form action="/logout" method="post">
+              <button type="submit" class="rounded-full bg-primary px-3 py-1 text-[11px] text-on-primary hover:opacity-90">Logout</button>
+            </form>
+          <% } %>
+          <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">notifications</span>
+          <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">settings</span>
+          <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+            <img alt="Operations Manager Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzGkhz5zUpcZgA2hQgE1qChwBq6debtWMFiKzcumNPCkJM_3gPAErJx3Nz9JxgBq3UWjUOuqgkmBj5tGhB5uttb-qn6Y1NLub5NqL5ccCDQ_6hSU-n6PbU8osujGVlerjEBM7F0fbPbuj8FAG33pQdovWpvjbDKiRGHD0_AuIZBglOiVRl6BB9LKOCv6AimUO4fwjlx_TUYvHggX0N2YN1u4nKhOWxX_4sO-ei8vVosMETvR4EyjdcWwhDKN1TRAP1fmEl5_FwIdho"/>
         </div>
       </div>
     </div>

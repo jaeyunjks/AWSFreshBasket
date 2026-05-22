@@ -141,6 +141,14 @@ h3 {
   padding: 0.8rem;
 }
 
+.request-chip {
+  border: 1px solid var(--soft-border);
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+}
+
 select {
   border: 1px solid var(--soft-border);
   border-radius: 8px;

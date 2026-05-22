@@ -20,6 +20,16 @@
         <a href="/my-requests">My Requests</a>
         <a href="/admin">Admin</a>
       </nav>
+      <div class="inline-actions">
+        <% if (currentUser) { %>
+          <span class="request-chip"><%= currentUser.email %> · <%= currentUser.role %></span>
+          <form action="/logout" method="post">
+            <button type="submit" class="btn">Logout</button>
+          </form>
+        <% } else { %>
+          <a class="btn" href="/login">Login</a>
+        <% } %>
+      </div>
     </div>
   </header>
   <main class="container page-wrap">

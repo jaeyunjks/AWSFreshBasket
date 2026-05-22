@@ -11,12 +11,13 @@ function getAdminDashboard(req, res) {
 function getAdminRequests(req, res) {
   res.render('admin-requests', {
     pageTitle: 'Manage Box Requests',
-    requests: requestModel.getMockRequests()
+    requests: requestModel.getMockRequests(),
+    statusOptions: requestModel.getStatusOptions()
   });
 }
 
 function updateRequestStatus(req, res) {
-  requestModel.updateMockStatus(req.params.id, req.body.status || 'Pending Review');
+  requestModel.updateMockStatus(req.params.id, req.body.status || 'Pending');
   res.redirect('/admin/requests');
 }
 
