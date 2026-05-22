@@ -1,53 +1,100 @@
 # FreshBasket Harvest Box Builder
 
-Technical foundation for a Node.js + Express + EJS + MySQL-ready web app.
+Node.js + Express + EJS application for the FreshBasket Harvest assignment.
+
+## Project Structure
+
+```text
+freshbasket-harvest/
+├── backend/        # Express app (server, routes, controllers, models, middleware, config)
+├── frontend/       # EJS views + static assets (css/js/images)
+├── database/       # SQL files (schema + seed)
+├── .env.example
+├── package.json
+└── README.md
+```
 
 ## Stack
 
 - Node.js
 - Express.js
 - EJS templates
-- Plain CSS
-- Vanilla JavaScript
-- MySQL-ready configuration (connection not enabled yet)
+- Plain CSS + Vanilla JavaScript
+- MySQL (local integration)
+- Session-based demo login
 
-## Getting Started
+## Local Setup
 
-1. Install dependencies:
+1. Create MySQL database:
 
-   ```bash
-   npm install
-   ```
+```sql
+CREATE DATABASE freshbasket_harvest;
+```
 
-2. Run the app:
+2. Run schema:
 
-   ```bash
-   npm start
-   ```
+```bash
+mysql -u root -p freshbasket_harvest < database/schema.sql
+```
 
-3. Open:
+3. Run seed data:
 
-   ```text
-   http://localhost:3000
-   ```
+```bash
+mysql -u root -p freshbasket_harvest < database/seed.sql
+```
 
-## Environment Setup
+4. Configure environment:
 
-Copy `.env.example` to `.env` when needed. This milestone does not require a real database connection.
+Create `.env` from `.env.example` and set:
 
-## Implemented Placeholder Routes
+```env
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=freshbasket_harvest
+DB_PORT=3306
+SESSION_SECRET=your_session_secret
+```
 
-### Customer
+5. Install dependencies:
+
+```bash
+npm install
+```
+
+6. Start app:
+
+```bash
+npm start
+```
+
+7. Open:
+
+```text
+http://localhost:3000
+```
+
+## Demo Login Users
+
+- Customer: `customer@email.com` / `customer`
+- Admin: `admin@email.com` / `admin`
+
+## Route Summary
+
+### Public / Customer
 
 - `GET /`
+- `GET /login`
+- `POST /login`
+- `POST /logout`
 - `GET /builder`
 - `GET /review`
 - `POST /requests`
 - `GET /success/:id`
 - `GET /my-requests`
-- `GET /login` (placeholder for upcoming login/signup screen)
 
-### Admin
+### Admin (protected)
 
 - `GET /admin`
 - `GET /admin/requests`
@@ -55,7 +102,5 @@ Copy `.env.example` to `.env` when needed. This milestone does not require a rea
 
 ## Notes
 
-- Built for AWS Elastic Beanstalk compatibility.
-- App listens on `process.env.PORT || 3000`.
-- Includes 404 and basic error handler.
-- Database schema/seed files are placeholders only in this milestone.
+- UI design is preserved from integrated screens.
+- AWS deployment is intentionally out of scope for this milestone.

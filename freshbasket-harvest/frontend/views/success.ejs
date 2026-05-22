@@ -22,6 +22,15 @@
       <p class="mt-1 font-display text-3xl text-primary">#<%= requestId %></p>
     </div>
 
+    <% if (submittedRequest) { %>
+      <div class="mx-auto mt-5 max-w-md rounded-2xl border border-borderSoft bg-[#fffaf1] px-5 py-4 text-left">
+        <p class="text-sm"><strong>Name:</strong> <%= submittedRequest.customerName %></p>
+        <p class="text-sm"><strong>Suburb:</strong> <%= submittedRequest.suburb %></p>
+        <p class="text-sm"><strong>Status:</strong> <%= submittedRequest.status %></p>
+        <p class="text-sm"><strong>Total:</strong> $<%= Number(submittedRequest.estimatedTotal).toFixed(2) %></p>
+      </div>
+    <% } %>
+
     <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center">
       <a href="/my-requests" class="rounded-xl bg-primary px-6 py-3 text-sm font-bold tracking-[0.14em] text-white hover:opacity-95">VIEW MY REQUESTS</a>
       <a href="/builder" class="rounded-xl border border-borderSoft bg-white px-6 py-3 text-sm font-bold tracking-[0.14em] text-primary hover:bg-[#faf4e8]">BUILD ANOTHER BOX</a>

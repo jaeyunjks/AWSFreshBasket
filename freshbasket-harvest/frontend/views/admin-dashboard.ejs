@@ -291,6 +291,10 @@
   const tabs = document.querySelectorAll('nav a');
   tabs.forEach((tab) => {
     tab.addEventListener('click', (e) => {
+      if (tab.getAttribute('href') !== '#') {
+        return;
+      }
+
       e.preventDefault();
       tabs.forEach((t) => {
         t.className = 'text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps';
