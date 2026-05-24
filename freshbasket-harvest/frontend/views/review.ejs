@@ -1,112 +1,141 @@
 <!DOCTYPE html>
 <html class="light" lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title><%= pageTitle || 'Review Your Harvest Box' %></title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#284726',
-            secondary: '#785838',
-            accent: '#C9A66B',
-            surface: '#FFF8EC',
-            borderSoft: '#E2D3BC',
-            textMuted: '#746A5E'
-          },
-          fontFamily: {
-            display: ['Playfair Display'],
-            body: ['Manrope']
-          }
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title><%= pageTitle || 'Review & Submit Request | FreshBasket Harvest' %></title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          'border-soft': '#E2D3BC',
+          primary: '#284726',
+          secondary: '#785838',
+          accent: '#C9A66B',
+          surface: '#FFF8EC',
+          'surface-container': '#f4ede1',
+          'surface-container-low': '#faf3e7',
+          'text-muted': '#746A5E',
+          'text-primary': '#2B2118',
+          success: '#4F7747'
+        },
+        fontFamily: {
+          body: ['Manrope'],
+          display: ['Playfair Display']
         }
       }
-    };
-  </script>
+    }
+  };
+</script>
+<style>
+  body { background-color: #F6EFE3; color: #1e1b14; -webkit-font-smoothing: antialiased; }
+  .soft-shadow { box-shadow: 0 12px 40px rgba(82, 61, 39, 0.08); }
+  .botanical-divider { height: 1px; background: linear-gradient(90deg, transparent, #E2D3BC 50%, transparent); margin: 2rem 0; }
+</style>
 </head>
-<body class="bg-[#F6EFE3] text-[#2B2118] font-body">
-  <header class="sticky top-0 z-40 border-b border-borderSoft bg-surface/90 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-      <a href="/" class="font-display text-3xl text-primary">FreshBasket Harvest</a>
-      <div class="flex items-center gap-4 text-sm">
-        <a href="/builder" class="text-textMuted hover:text-primary">Back to Builder</a>
-        <% if (currentUser) { %>
-          <span class="rounded-full border border-borderSoft bg-white px-3 py-1"><%= currentUser.email %> · <%= currentUser.role %></span>
-          <form action="/logout" method="post"><button type="submit" class="rounded-full bg-primary px-3 py-1 text-white">Logout</button></form>
-        <% } else { %>
-          <a href="/login" class="rounded-full bg-primary px-3 py-1 text-white">Login</a>
-        <% } %>
-      </div>
+<body class="font-body text-base overflow-x-hidden">
+<header class="bg-surface border-b border-border-soft sticky top-0 z-50">
+  <div class="flex justify-between items-center w-full px-8 max-w-7xl mx-auto h-20">
+    <a href="/" class="font-display text-4xl text-primary italic">FreshBasket Harvest</a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a class="text-primary font-bold border-b-2 border-primary pb-1" href="/builder">Harvest Boxes</a>
+      <a class="text-text-muted hover:text-primary" href="#">Produce</a>
+      <a class="text-text-muted hover:text-primary" href="#">Growers</a>
+      <a class="text-text-muted hover:text-primary" href="#">About</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <% if (currentUser) { %>
+        <span class="hidden md:inline rounded-full border border-border-soft bg-white px-3 py-1 text-xs"><%= currentUser.email %></span>
+        <form action="/logout" method="post"><button type="submit" class="rounded-full bg-primary px-3 py-1 text-xs text-white">Logout</button></form>
+      <% } %>
     </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-8 py-12">
+  <header class="mb-8 max-w-2xl">
+    <span class="text-xs text-accent uppercase mb-2 block">REVIEW YOUR BOX</span>
+    <h1 class="font-display text-5xl text-text-primary mb-3">Almost ready to harvest.</h1>
+    <p class="text-lg text-text-muted">Review your seasonal selection and submit your request to FreshBasket.</p>
   </header>
 
-  <main class="mx-auto grid max-w-7xl gap-8 px-6 py-10 lg:grid-cols-[1.15fr,0.85fr]">
-    <section class="rounded-3xl border border-borderSoft bg-surface p-8 shadow-[0_12px_40px_rgba(82,61,39,0.08)]">
-      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-secondary">Step 2 of 3</p>
-      <h1 class="font-display text-4xl text-primary">Review Your Harvest Box</h1>
-      <p class="mt-3 text-textMuted">Confirm your mock seasonal selection and submit your request to FreshBasket operations.</p>
+  <% if (errorMessage) { %>
+    <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700"><%= errorMessage %></div>
+  <% } %>
 
-      <div class="mt-8 rounded-2xl border border-borderSoft bg-[#fffdf8] p-6">
-        <div class="flex items-center justify-between">
-          <h2 class="font-display text-2xl text-primary">Selected Box</h2>
-          <span class="rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary"><%= reviewData.boxSize %> Box</span>
-        </div>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <section class="lg:col-span-7 space-y-6">
+      <div class="bg-surface soft-shadow rounded-xl border border-border-soft p-6 md:p-8">
+        <h2 class="font-display text-3xl text-text-primary mb-6">Your <%= reviewData.boxSize %> Harvest Box</h2>
 
-        <div class="mt-5 space-y-3">
+        <div class="space-y-4">
           <% reviewData.selectedItems.forEach(function(item) { %>
-            <div class="flex items-center justify-between rounded-xl border border-borderSoft bg-white px-4 py-3">
-              <div>
-                <p class="font-semibold text-primary"><%= item.name %></p>
-                <p class="text-sm text-textMuted"><%= item.quantity %> · $<%= item.unitPrice.toFixed(2) %></p>
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 bg-surface-container-low">
+                <% if (item.imageUrl) { %>
+                  <img alt="<%= item.name %>" class="w-full h-full object-cover" src="<%= item.imageUrl %>"/>
+                <% } %>
               </div>
-              <p class="font-display text-xl text-secondary">$<%= item.lineTotal.toFixed(2) %></p>
+              <div class="flex-grow">
+                <h3 class="font-bold text-text-primary"><%= item.name %></h3>
+                <p class="text-text-muted text-sm"><%= item.quantity %> · $<%= item.unitPrice.toFixed(2) %></p>
+              </div>
+              <div class="text-right"><p class="font-bold text-text-primary">$<%= item.lineTotal.toFixed(2) %></p></div>
             </div>
           <% }) %>
         </div>
 
-        <div class="mt-5 border-t border-dashed border-borderSoft pt-4">
-          <div class="flex items-center justify-between text-lg">
-            <span class="font-semibold text-primary">Estimated Total</span>
-            <span class="font-display text-3xl text-primary">$<%= reviewData.estimatedTotal.toFixed(2) %></span>
-          </div>
+        <div class="botanical-divider"></div>
+        <div class="space-y-3 mb-6">
+          <div class="flex justify-between"><span class="text-text-muted">Subtotal</span><span>$<%= reviewData.subtotal.toFixed(2) %></span></div>
+          <div class="flex justify-between"><span class="text-text-muted">Box Fee</span><span>$<%= reviewData.boxFee.toFixed(2) %></span></div>
+          <div class="flex justify-between pt-3 border-t border-dashed border-border-soft"><span class="font-display text-2xl">Total</span><span class="font-display text-2xl text-primary">$<%= reviewData.estimatedTotal.toFixed(2) %></span></div>
         </div>
+
+        <a href="/builder" class="inline-block w-full py-3 rounded-xl border border-border-soft text-primary font-bold hover:bg-surface-container text-center">Edit Box</a>
       </div>
     </section>
 
-    <section class="rounded-3xl border border-borderSoft bg-surface p-8 shadow-[0_12px_40px_rgba(82,61,39,0.08)]">
-      <h2 class="font-display text-3xl text-primary">Customer Details</h2>
-      <p class="mt-2 text-sm text-textMuted">Required for mock request submission</p>
+    <aside class="lg:col-span-5 space-y-6">
+      <div class="bg-surface soft-shadow rounded-xl border border-border-soft p-6 md:p-8">
+        <h2 class="font-display text-3xl text-text-primary mb-6">Delivery & Contact Details</h2>
+        <form action="/requests" method="post" class="space-y-5">
+          <input type="hidden" name="boxSize" value="<%= reviewData.boxSize %>"/>
+          <input type="hidden" name="selectedProduceIds" value="<%= reviewData.selectedItems.map(function(i){ return i.produceItemId; }).join(',') %>"/>
 
-      <form action="/requests" method="post" class="mt-6 space-y-4">
-        <input type="hidden" name="boxSize" value="<%= reviewData.boxSize %>"/>
-        <input type="hidden" name="estimatedTotal" value="<%= reviewData.estimatedTotal %>"/>
+          <div>
+            <label class="block text-xs text-text-muted mb-2 uppercase">Full Name</label>
+            <input name="fullName" value="<%= formData.fullName || '' %>" class="w-full bg-surface-container-low border border-border-soft rounded-xl px-4 py-3 focus:border-primary focus:ring-0" required type="text"/>
+          </div>
+          <div>
+            <label class="block text-xs text-text-muted mb-2 uppercase">Phone Number</label>
+            <input name="phone" value="<%= formData.phone || '' %>" class="w-full bg-surface-container-low border border-border-soft rounded-xl px-4 py-3 focus:border-primary focus:ring-0" required type="tel"/>
+          </div>
+          <div>
+            <label class="block text-xs text-text-muted mb-2 uppercase">Delivery Suburb</label>
+            <input name="deliverySuburb" value="<%= formData.deliverySuburb || '' %>" class="w-full bg-surface-container-low border border-border-soft rounded-xl px-4 py-3 focus:border-primary focus:ring-0" required type="text"/>
+          </div>
+          <div>
+            <label class="block text-xs text-text-muted mb-2 uppercase">Additional Notes</label>
+            <textarea name="notes" class="w-full bg-surface-container-low border border-border-soft rounded-xl px-4 py-3 focus:border-primary focus:ring-0" rows="3"><%= formData.notes || '' %></textarea>
+          </div>
 
-        <div>
-          <label for="fullName" class="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-secondary">Full Name</label>
-          <input id="fullName" name="fullName" type="text" required class="w-full rounded-xl border-borderSoft bg-white px-4 py-3 focus:border-primary focus:ring-primary" placeholder="e.g. Amelia Hart"/>
-        </div>
+          <button class="w-full bg-primary text-white py-4 rounded-xl font-bold hover:opacity-95 transition-all" type="submit">Submit Box Request</button>
+          <div class="text-center"><a class="inline-block text-text-muted hover:text-primary text-sm underline" href="/builder">Back to Builder</a></div>
+        </form>
+      </div>
 
-        <div>
-          <label for="phone" class="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-secondary">Phone</label>
-          <input id="phone" name="phone" type="tel" required class="w-full rounded-xl border-borderSoft bg-white px-4 py-3 focus:border-primary focus:ring-primary" placeholder="e.g. 0412 345 678"/>
-        </div>
-
-        <div>
-          <label for="deliverySuburb" class="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-secondary">Delivery Suburb</label>
-          <input id="deliverySuburb" name="deliverySuburb" type="text" required class="w-full rounded-xl border-borderSoft bg-white px-4 py-3 focus:border-primary focus:ring-primary" placeholder="e.g. Surry Hills"/>
-        </div>
-
-        <div>
-          <label for="notes" class="mb-2 block text-xs font-semibold uppercase tracking-[0.15em] text-secondary">Notes</label>
-          <textarea id="notes" name="notes" rows="4" class="w-full rounded-xl border-borderSoft bg-white px-4 py-3 focus:border-primary focus:ring-primary" placeholder="Any produce preferences or delivery notes"></textarea>
-        </div>
-
-        <button type="submit" class="mt-3 w-full rounded-xl bg-primary py-3.5 text-sm font-bold tracking-[0.16em] text-white hover:opacity-95">SUBMIT HARVEST REQUEST</button>
-      </form>
-    </section>
-  </main>
+      <div class="p-6 bg-surface-container-low rounded-xl border border-dashed border-border-soft">
+        <h4 class="font-bold text-text-primary mb-2">What happens next?</h4>
+        <p class="text-sm text-text-muted leading-relaxed">FreshBasket will review your request, confirm produce availability, and update status in your My Requests page.</p>
+      </div>
+    </aside>
+  </div>
+</main>
 </body>
 </html>

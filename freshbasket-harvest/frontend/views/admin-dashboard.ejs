@@ -1,307 +1,53 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title><%= pageTitle || 'Harvest Operations Atelier | FreshBasket Harvest' %></title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "on-error-container": "#93000a",
-            "on-error": "#ffffff",
-            "outline-variant": "#c3c8bd",
-            "on-tertiary-fixed": "#2c1700",
-            "on-secondary-container": "#795939",
-            "tertiary": "#5b380b",
-            "surface-bright": "#fff8ef",
-            "secondary-fixed-dim": "#e9bf98",
-            "text-muted": "#746A5E",
-            "surface-container-lowest": "#ffffff",
-            "primary": "#284726",
-            "outline": "#73796f",
-            "primary-container": "#3f5f3b",
-            "surface-container": "#f4ede1",
-            "surface-variant": "#e8e2d6",
-            "on-background": "#1e1b14",
-            "tertiary-fixed-dim": "#f2bc84",
-            "primary-fixed": "#c7edbe",
-            "on-surface-variant": "#434840",
-            "text-primary": "#2B2118",
-            "secondary-fixed": "#ffdcbd",
-            "inverse-surface": "#333028",
-            "inverse-on-surface": "#f7f0e4",
-            "surface-container-low": "#faf3e7",
-            "on-primary-container": "#b3d7aa",
-            "on-primary-fixed": "#032105",
-            "primary-fixed-dim": "#acd0a3",
-            "on-secondary-fixed": "#2c1600",
-            "on-tertiary-container": "#f9c38a",
-            "on-secondary-fixed-variant": "#5e4123",
-            "on-primary": "#ffffff",
-            "on-surface": "#1e1b14",
-            "surface-container-high": "#eee7db",
-            "secondary": "#785838",
-            "surface-dim": "#e0d9ce",
-            "error-container": "#ffdad6",
-            "on-tertiary-fixed-variant": "#633f12",
-            "surface-container-highest": "#e8e2d6",
-            "surface": "#FFF8EC",
-            "error": "#9C4A3D",
-            "accent": "#C9A66B",
-            "tertiary-container": "#764f21",
-            "border-soft": "#E2D3BC",
-            "success": "#4F7747",
-            "background": "#fff8ef",
-            "tertiary-fixed": "#ffdcbb",
-            "on-secondary": "#ffffff",
-            "inverse-primary": "#acd0a3",
-            "on-primary-fixed-variant": "#2f4e2c",
-            "surface-tint": "#466642",
-            "on-tertiary": "#ffffff",
-            "secondary-container": "#fdd2aa"
-          },
-          borderRadius: {
-            DEFAULT: "0.25rem",
-            lg: "14px",
-            xl: "20px",
-            full: "9999px"
-          },
-          spacing: {
-            "stack-sm": "0.5rem",
-            "section-gap": "5rem",
-            "margin-mobile": "1rem",
-            "gutter": "2rem",
-            "stack-lg": "3rem",
-            "stack-md": "1.5rem",
-            "container-max": "1280px"
-          },
-          fontFamily: {
-            "price-tag": ["Playfair Display"],
-            "display-lg": ["Playfair Display"],
-            "label-caps": ["Manrope"],
-            "headline-sm": ["Playfair Display"],
-            "body-md": ["Manrope"],
-            "headline-md": ["Playfair Display"],
-            "body-lg": ["Manrope"]
-          },
-          fontSize: {
-            "price-tag": ["20px", { lineHeight: "1.2", fontWeight: "700" }],
-            "display-lg": ["48px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
-            "label-caps": ["12px", { lineHeight: "1.4", letterSpacing: "0.1em", fontWeight: "700" }],
-            "headline-sm": ["24px", { lineHeight: "1.4", fontWeight: "600" }],
-            "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
-            "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
-            "body-lg": ["18px", { lineHeight: "1.7", fontWeight: "400" }]
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body { background-color: #F6EFE3; color: #1e1b14; }
-    .artisan-shadow { box-shadow: 0 12px 40px rgba(82, 61, 39, 0.08); }
-    .botanical-divider { height: 1px; background: linear-gradient(90deg, transparent, #E2D3BC 50%, transparent); margin: 2rem 0; }
-    .masonry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-    .status-amber { background-color: #FDF2D0; color: #855C0D; }
-    .status-olive { background-color: #E7F0E5; color: #284726; }
-    .status-bronze { background-color: #F7E7D5; color: #795939; }
-    .status-gold { background-color: #FFF3C4; color: #9E7D00; }
-    .status-leaf { background-color: #E9F5E6; color: #4F7747; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= pageTitle || 'Admin Dashboard' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="font-body-md text-body-md overflow-x-hidden">
-<header class="bg-surface sticky top-0 z-50 border-b border-border-soft">
-  <div class="flex justify-between items-center w-full px-gutter py-stack-sm max-w-container-max mx-auto">
-    <div class="flex items-center gap-8">
-      <span class="font-display-lg text-headline-sm text-primary tracking-tight">FreshBasket</span>
-      <nav class="hidden md:flex gap-6 items-center">
-        <a class="text-primary border-b-2 border-primary pb-1 font-bold font-label-caps text-label-caps" href="/admin">Overview</a>
-        <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="/admin/requests">Requests</a>
-        <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Produce</a>
-        <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Fulfilment</a>
-        <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Reports</a>
-      </nav>
-    </div>
-      <div class="flex items-center gap-6">
-        <div class="relative hidden lg:block">
-          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
-          <input class="pl-10 pr-4 py-2 bg-surface-container-low border border-border-soft rounded-lg focus:ring-primary focus:border-primary text-body-md" placeholder="Search orders..." type="text"/>
-        </div>
-        <div class="flex items-center gap-4">
-          <% if (currentUser) { %>
-            <span class="rounded-full border border-border-soft bg-surface px-3 py-1 text-[11px] text-text-muted"><%= currentUser.email %> · <%= currentUser.role %></span>
-            <form action="/logout" method="post">
-              <button type="submit" class="rounded-full bg-primary px-3 py-1 text-[11px] text-on-primary hover:opacity-90">Logout</button>
-            </form>
-          <% } %>
-          <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">notifications</span>
-          <span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">settings</span>
-          <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
-            <img alt="Operations Manager Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzGkhz5zUpcZgA2hQgE1qChwBq6debtWMFiKzcumNPCkJM_3gPAErJx3Nz9JxgBq3UWjUOuqgkmBj5tGhB5uttb-qn6Y1NLub5NqL5ccCDQ_6hSU-n6PbU8osujGVlerjEBM7F0fbPbuj8FAG33pQdovWpvjbDKiRGHD0_AuIZBglOiVRl6BB9LKOCv6AimUO4fwjlx_TUYvHggX0N2YN1u4nKhOWxX_4sO-ei8vVosMETvR4EyjdcWwhDKN1TRAP1fmEl5_FwIdho"/>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main class="max-w-container-max mx-auto px-gutter py-stack-lg">
-  <section class="bg-surface artisan-shadow rounded-xl overflow-hidden mb-stack-lg flex flex-col lg:flex-row border border-border-soft">
-    <div class="p-10 flex-1 flex flex-col justify-center">
-      <span class="font-label-caps text-label-caps text-secondary mb-2">OPERATIONS CENTER</span>
-      <h1 class="font-display-lg text-display-lg text-primary mb-4">Harvest Operations</h1>
-      <p class="font-body-lg text-body-lg text-text-muted max-w-xl mb-8">Monitor today’s box requests, produce readiness, and fulfilment flow with artisanal precision.</p>
-      <div class="grid grid-cols-3 gap-8">
-        <div><div class="text-headline-md font-headline-md text-primary"><%= metrics?.totalRequests ?? 128 %></div><div class="font-label-caps text-label-caps text-text-muted">Total Requests</div></div>
-        <div><div class="text-headline-md font-headline-md text-secondary"><%= metrics?.pendingReview ?? 23 %></div><div class="font-label-caps text-label-caps text-text-muted">Pending Review</div></div>
-        <div><div class="text-headline-md font-headline-md text-primary-container"><%= metrics?.preparingBoxes ?? 14 %></div><div class="font-label-caps text-label-caps text-text-muted">Preparing Today</div></div>
-      </div>
-    </div>
-    <div class="lg:w-1/3 h-64 lg:h-auto relative">
-      <img alt="Tomatoes in a wooden crate" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpEirfUNZ0ZOI_feOV_2xRlOPivhM3GQMOiJac0JHabIzYauJ__JABButh3iY-_7UknuYDvIvPzc9bObAUTtqyIdDkakQvyUxPw9lukJrOmoF3pJ1zv7500-gYVBUtRiSKwPI2Vbxz-nXzqZX4FFHv-jNns3rWqjXZyDeGtLhHqw5r67StfkQfZp10pPqROOq04r-vJDU8Qfyq8X3sdmLEF3nCLyAsgDlqfK6pWlJHAkgYk6Qg8yp-bbzKl8YiYXw_LFiw8yJgnhfF"/>
-      <div class="absolute inset-0 bg-gradient-to-r from-surface via-transparent to-transparent lg:block hidden"></div>
-    </div>
-  </section>
-
-  <section class="mb-section-gap">
-    <div class="flex items-center justify-between mb-stack-md px-2">
-      <h2 class="font-headline-sm text-headline-sm text-primary">Fulfilment Pipeline</h2>
-      <button class="text-primary flex items-center gap-1 font-label-caps text-label-caps hover:underline" type="button">View Logistics <span class="material-symbols-outlined text-sm">arrow_forward</span></button>
-    </div>
-    <div class="flex flex-col md:flex-row items-center gap-4">
-      <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="font-label-caps text-[10px] text-text-muted mb-1 uppercase">Pending Review</div><div class="text-headline-sm font-headline-md text-primary">23</div><div class="h-1 w-full bg-secondary-fixed mt-3 rounded-full overflow-hidden"><div class="bg-secondary h-full w-[40%]"></div></div></div>
-      <span class="material-symbols-outlined text-border-soft hidden md:block">chevron_right</span>
-      <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="font-label-caps text-[10px] text-text-muted mb-1 uppercase">Confirmed</div><div class="text-headline-sm font-headline-md text-primary">31</div><div class="h-1 w-full bg-primary-fixed mt-3 rounded-full overflow-hidden"><div class="bg-primary h-full w-[60%]"></div></div></div>
-      <span class="material-symbols-outlined text-border-soft hidden md:block">chevron_right</span>
-      <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="font-label-caps text-[10px] text-text-muted mb-1 uppercase">Preparing</div><div class="text-headline-sm font-headline-md text-primary">14</div><div class="h-1 w-full bg-secondary-container mt-3 rounded-full overflow-hidden"><div class="bg-secondary h-full w-[25%]"></div></div></div>
-      <span class="material-symbols-outlined text-border-soft hidden md:block">chevron_right</span>
-      <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow border-accent/20"><div class="font-label-caps text-[10px] text-text-muted mb-1 uppercase">Ready</div><div class="text-headline-sm font-headline-md text-primary">8</div><div class="h-1 w-full bg-tertiary-fixed mt-3 rounded-full overflow-hidden"><div class="bg-tertiary h-full w-[15%]"></div></div></div>
-      <span class="material-symbols-outlined text-border-soft hidden md:block">chevron_right</span>
-      <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="font-label-caps text-[10px] text-text-muted mb-1 uppercase">Completed</div><div class="text-headline-sm font-headline-md text-primary"><%= metrics?.completedBoxes ?? 91 %></div><div class="h-1 w-full bg-primary-fixed-dim mt-3 rounded-full overflow-hidden"><div class="bg-success h-full w-[90%]"></div></div></div>
-    </div>
-  </section>
-
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-    <div class="lg:col-span-7">
-      <div class="flex items-center justify-between mb-6">
-        <h3 class="font-headline-sm text-headline-sm text-primary">Recent Requests</h3>
-        <div class="flex gap-2">
-          <button class="px-3 py-1 bg-primary text-on-primary rounded-full font-label-caps text-[10px]" type="button">ALL</button>
-          <button class="px-3 py-1 bg-surface-container-high text-text-muted rounded-full font-label-caps text-[10px]" type="button">PENDING</button>
-        </div>
-      </div>
-      <div class="masonry-grid">
-        <div class="bg-surface artisan-shadow border border-border-soft rounded-xl p-6 transition-transform hover:-translate-y-1">
-          <div class="flex justify-between items-start mb-4"><div><h4 class="font-headline-sm text-body-lg font-bold">Amelia Hart</h4><p class="text-text-muted font-label-caps text-[11px]">SURRY HILLS</p></div><span class="px-3 py-1 rounded-full font-label-caps text-[10px] status-amber">PENDING</span></div>
-          <div class="flex items-center justify-between mb-4 pb-4 border-b border-border-soft"><span class="text-text-muted font-body-md">Medium Harvest Box</span><span class="font-price-tag text-price-tag text-primary">$32.50</span></div>
-          <div class="flex gap-2 mb-6"><img alt="Carrots" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZJA0GGG_nuhMnzsEeCZw4kAFvLzhVOi9QHRSYU08SUgUBEkK_0VZX1b_bVa78l9-_okFFv77AqNwP-5BFIftwfaE8JDoIY_IKG_e8nZLce1DL1L64POTN7RhLqkyqqxhLSUyKkEb4mz15ZASFsFACi1DoM5EE7LOS-Hv9HGNqJyX-KhK1DyiuKfu75QZ00pVhnqzZ6tbvs9vEryJAkpcewDCW5qNlnRHAOVue8kwJ-7mUtfSv0MPe3lPn8yIe3NTQXZSUb4qqHG7b"/><img alt="Kale" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmkd2cmNuaAIfE8khECoMw-WoQnSGbwEUSFU4ev5APa6M1wt8L8f2VbuoeLijOjaYFlu67-HaZj82Cv_XRIK0ps7Wrn6AgQF5FVsg0qcfDipUmxiqU86L7RyScL-8fJf-PkIXQdJpCq0J2nZ1SI2EUaDM_UFEKlpqUuhuhWuR95RkKEk-xn9YtSZkYS2gVmcyvDato_CdUArhE17wQhUnpNqnbTUxDGT-NRSqkyQqgne3gmHtO_6eoFBjHZ9213KYRxJjE4B77GB0K"/><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-text-muted">+4</div></div>
-          <a href="/admin/requests" class="block w-full py-3 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-all text-center">REVIEW REQUEST</a>
-        </div>
-
-        <div class="bg-surface artisan-shadow border border-border-soft rounded-xl p-6 transition-transform hover:-translate-y-1">
-          <div class="flex justify-between items-start mb-4"><div><h4 class="font-headline-sm text-body-lg font-bold">Jordan Lee</h4><p class="text-text-muted font-label-caps text-[11px]">PADDINGTON</p></div><span class="px-3 py-1 rounded-full font-label-caps text-[10px] status-bronze">PREPARING</span></div>
-          <div class="flex items-center justify-between mb-4 pb-4 border-b border-border-soft"><span class="text-text-muted font-body-md">Family Harvest Box</span><span class="font-price-tag text-price-tag text-primary">$58.20</span></div>
-          <div class="flex gap-2 mb-6"><img alt="Potatoes" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXLEeNdbiUTBKdbgFZ28W2xV4iNKlZi10f9gqbtgrHh3wMWYiA2zNd92kj8q7eZiqtuRLTL7inmVwZei8buTRkROeYCHPrnyJT0IGlulmfbWUpl_0PB5H0j4ViHwVJv-21mmex5MxX_i591yuck6NxavY-T_j1TOJop6ziwR3gS8pwFmt84PKlQ-OlnFvcd2zeuWwt3UvV-VdyakUmqbjKs0Iu99KW_SJEr0sf_80-XrWxTaRI9trb6UUvgSzg7OuHss6sDKTGcxDn"/><img alt="Cucumber" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvlWgmLnhCni8GoHKu4DK4oRDhjnA6QeWiPJuEGPiIj-EHOIw6ym7Tr0m4QlOIY8_cCtc0FAocJIKqkCd-W5qAvwB0VbMr4k6vmXIuPqKBz8-ZaLAFKHty2SIebMRpheNqHFlE7cAkzUOY8UHoIHXP6Pp8yJc5sb-vNW8-F-9JOLFEgX3z3hGSFSjQElF6O5NKhz_nuTmBWUWwZWymYByrx5IKQOC7ZE_t10_q6ENmnFFF9luXFC9d1Kd-EndOzJnimBJKpzA2mtbI"/><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-text-muted">+8</div></div>
-          <button class="w-full py-3 border border-primary text-primary rounded-lg font-label-caps text-label-caps hover:bg-primary/5 transition-all" type="button">OPEN TRACKER</button>
-        </div>
-
-        <div class="bg-surface artisan-shadow border border-border-soft rounded-xl p-6 transition-transform hover:-translate-y-1">
-          <div class="flex justify-between items-start mb-4"><div><h4 class="font-headline-sm text-body-lg font-bold">Mia Chen</h4><p class="text-text-muted font-label-caps text-[11px]">NEWTOWN</p></div><span class="px-3 py-1 rounded-full font-label-caps text-[10px] status-leaf">COMPLETED</span></div>
-          <div class="flex items-center justify-between mb-4 pb-4 border-b border-border-soft"><span class="text-text-muted font-body-md">Small Harvest Box</span><span class="font-price-tag text-price-tag text-primary">$24.80</span></div>
-          <div class="flex gap-2 mb-6 opacity-60"><img alt="Apple" class="w-10 h-10 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjSxJRdVnb0_yTWRnnmvQeB8vA1LWb9c5KsLJRx0hQSdm-UTmXSgSiDmrPMavcKzo21lOrxmHrN2hP42F2MMmS3mRWXUepF9FaygLGpgOoHw9vBidWU9DOoZI3pPDe88WPn1jFnTLr5uztx-hgVyModmcGsiCxwRJKv5eJW2hfh-a7JuhQmDugRquuJj59-T0FL2AcBK10vYAylWMJByMVNr1mOQ8uJeN3wmkzbgOnkxx2HPtQpAFQb09INqib2NHXgMRQlj2z6wlH"/><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-text-muted">+2</div></div>
-          <button class="w-full py-3 border border-border-soft text-text-muted rounded-lg font-label-caps text-label-caps cursor-default" type="button">VIEW RECEIPT</button>
-        </div>
-      </div>
+<body class="bg-[#F6EFE3] text-[#2B2118]">
+  <main class="mx-auto max-w-7xl px-6 py-8">
+    <div class="mb-6 flex items-center justify-between">
+      <h1 class="text-4xl font-bold text-[#284726]">Admin Dashboard</h1>
+      <a href="/admin/requests" class="rounded-lg border px-4 py-2">Manage Requests</a>
     </div>
 
-    <div class="lg:col-span-5 space-y-10">
-      <div class="bg-surface-container-low border border-border-soft rounded-xl p-8 artisan-shadow">
-        <h3 class="font-headline-sm text-headline-sm text-primary mb-6">Produce Readiness</h3>
-        <div class="space-y-4">
-          <div class="flex items-center justify-between p-3 bg-surface border border-border-soft rounded-lg"><div class="flex items-center gap-4"><img alt="Vine Tomatoes" class="w-12 h-12 rounded object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB3WaoRW9nrllXRTOFcjDRl1-8BuZxqfDCoCglB1iMcdG1fjvsDtSnarLRDIr5EWwdKliMAA87vsV1GAfA67LWrJm7WQzFBfbfVLJ-n-Qras8LqxFfGz-fowgdx6Hh25mk9swtZM9gBBbtcZUP020KSIj_lzkLDVlRIxmijnqATNLO0C6PxyRflxfyy7csmFsaPsqlUcAsD2lEzntydZvvizN9RK8tYEQuF-NvjIVBn58uWw76r5aNUnDtnlrukZbMyYN5WkvDbR4w"/><div><div class="font-bold text-primary">Vine Tomatoes</div><div class="text-[11px] text-text-muted font-label-caps">OAK RIDGE FARM</div></div></div><span class="text-[10px] font-label-caps px-2 py-1 rounded bg-success/10 text-success">READY</span></div>
-          <div class="flex items-center justify-between p-3 bg-surface border border-border-soft rounded-lg"><div class="flex items-center gap-4"><img alt="Hass Avocados" class="w-12 h-12 rounded object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB70ak8CcMXwbbQ55RTegEYxmA3cAhok7hGgQDG8FN2JB1nhhOu0yomRKHDWOE3xf9FzNFxkHB-YJEQHsfx23zq2X1cImukFVhoQNKlecqCXahXTI0Eglg5cZ7D7IMDpXPh8jIhQa6nN4MLgTnoPtqebYMnuB1HihNYiNRU--HqN5gBokoD9Vs1znz0weSEIPxzrgih5FZAQfPc1eCgDPQ66Pw5sx_y1H3-7574jA8Eg2sgqqkVpksh-016_bXyDtsw8wj2I5sug_kK"/><div><div class="font-bold text-primary">Hass Avocados</div><div class="text-[11px] text-text-muted font-label-caps">SUNNY COAST</div></div></div><span class="text-[10px] font-label-caps px-2 py-1 rounded bg-accent/10 text-accent">LIMITED</span></div>
-          <div class="flex items-center justify-between p-3 bg-surface border border-border-soft rounded-lg"><div class="flex items-center gap-4"><img alt="Strawberries" class="w-12 h-12 rounded object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhL2WX9GixIXr4bvwJdZ0z0OWsjrZecHesOufRPhdM37RuP7i9TsWp4AwOJmC6oGqRu_Glx8RIN1zXT1tl6sUU9LpowxJW30Qm1gbcgeYy6lpiknI26SwLm-KSkbH9pufHI9xNTArzRKqY9-vv-__Om9GODPN8WCDjjpcIKUD34SrP3u54AEPIPp1eWMwUGwtpe2aEv0Jf6DkghkNlJP-e4URElYlaDjN2pUVVVge_-jTQBdBJymhfMgSxYI3r_7vU0NBxoEr9SiZw"/><div><div class="font-bold text-primary">Strawberries</div><div class="text-[11px] text-text-muted font-label-caps">BERRY FIELD</div></div></div><span class="text-[10px] font-label-caps px-2 py-1 rounded bg-primary/10 text-primary">FRESH TODAY</span></div>
-          <div class="flex items-center justify-between p-3 bg-surface border border-border-soft rounded-lg"><div class="flex items-center gap-4"><img alt="Butter Lettuce" class="w-12 h-12 rounded object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQaPqm21Tj4coHaYmkMQl11jel31RePr8PMN1lGPsyfgbvAnZoWnLY8fN9ZzFEMAXBIFGgMCZ04KKTHAFfehZuBT5GwqwncDj4fimJTwuXPEMCZVYH-o_Msy-uAf9VcN9KF8U6aHHiaj9jSH1i7Q5EEAEIhuBwxgZQPhvKYyuwJpga5ZhZui8tXrieeTxwCA_URToP-k5dafzLxkx0v2GDk1eUzn5E6d-t64uy1kcODuuKVM4q_GBGQPiYgHiZd29eThD8QEw5dnuD"/><div><div class="font-bold text-primary">Butter Lettuce</div><div class="text-[11px] text-text-muted font-label-caps">VALLEY GREENS</div></div></div><span class="text-[10px] font-label-caps px-2 py-1 rounded bg-success/10 text-success">READY</span></div>
-        </div>
-      </div>
+    <section class="grid gap-4 md:grid-cols-5">
+      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Total</p><p class="text-2xl font-bold"><%= metrics.totalRequests %></p></div>
+      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Pending</p><p class="text-2xl font-bold"><%= metrics.pendingRequests %></p></div>
+      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Preparing</p><p class="text-2xl font-bold"><%= metrics.preparingRequests %></p></div>
+      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Completed</p><p class="text-2xl font-bold"><%= metrics.completedRequests %></p></div>
+      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Cancelled</p><p class="text-2xl font-bold"><%= metrics.cancelledRequests %></p></div>
+    </section>
 
-      <div class="bg-surface border-2 border-primary artisan-shadow rounded-xl p-8 relative overflow-hidden">
-        <div class="absolute top-0 right-0 p-4"><span class="material-symbols-outlined text-primary-container opacity-20 text-6xl rotate-12">shopping_basket</span></div>
-        <div class="relative z-10">
-          <span class="font-label-caps text-[10px] text-secondary">ACTIVE REVIEW</span>
-          <h3 class="font-headline-sm text-headline-sm text-primary mt-1">Amelia’s Medium Harvest Box</h3>
-          <div class="botanical-divider"></div>
-          <div class="space-y-6">
-            <div>
-              <h5 class="font-label-caps text-[11px] text-text-muted mb-2">CUSTOMER NOTES</h5>
-              <p class="bg-surface-container-low p-4 rounded-lg italic text-body-md border-l-4 border-secondary">"Please include extra vine tomatoes if possible, we're planning a Sunday roast. No cilantro this week, thank you!"</p>
+    <section class="mt-8 grid gap-6 lg:grid-cols-2">
+      <div class="rounded-xl border bg-white p-4">
+        <h2 class="text-xl font-bold text-[#284726]">Recent Requests</h2>
+        <div class="mt-3 space-y-2 text-sm">
+          <% recentRequests.forEach(function(row){ %>
+            <div class="flex items-center justify-between rounded border p-2">
+              <span>#<%= row.id %> · <%= row.customer_name %> · <%= row.box_size %></span>
+              <span><%= row.status %></span>
             </div>
-            <div>
-              <h5 class="font-label-caps text-[11px] text-text-muted mb-3">BOX CONTENTS PREVIEW</h5>
-              <ul class="grid grid-cols-2 gap-y-2">
-                <li class="flex items-center gap-2 text-body-md"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 1.5kg Vine Tomatoes</li>
-                <li class="flex items-center gap-2 text-body-md"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 2x Hass Avocados</li>
-                <li class="flex items-center gap-2 text-body-md"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 1x Butter Lettuce</li>
-                <li class="flex items-center gap-2 text-body-md"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 500g Carrots</li>
-                <li class="flex items-center gap-2 text-body-md"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 1x Fresh Strawberries</li>
-                <li class="flex items-center gap-2 text-body-md"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 3x Dutch Potatoes</li>
-              </ul>
-            </div>
-          </div>
-          <div class="mt-10 flex gap-4">
-            <a href="/admin/requests" class="flex-1 py-4 bg-primary text-on-primary rounded-lg font-bold font-label-caps tracking-wide hover:scale-[1.02] transition-transform text-center">CONFIRM REQUEST</a>
-            <button class="px-4 py-4 border border-border-soft rounded-lg text-text-muted hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined">more_vert</span></button>
-          </div>
+          <% }) %>
+          <% if (!recentRequests.length) { %><p class="text-gray-500">No requests yet.</p><% } %>
         </div>
       </div>
-    </div>
-  </div>
-</main>
 
-<footer class="bg-surface-container-low border-t border-border-soft mt-stack-lg">
-  <div class="flex flex-col md:flex-row justify-between items-center px-gutter py-stack-md w-full max-w-container-max mx-auto">
-    <div class="flex items-center gap-4 mb-4 md:mb-0">
-      <span class="font-display-lg text-headline-sm text-primary">FreshBasket</span>
-      <span class="text-text-muted text-body-md">|</span>
-      <span class="text-text-muted font-label-caps text-label-caps">© 2024 Artisanal Operations Portal</span>
-    </div>
-    <div class="flex gap-8">
-      <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Privacy</a>
-      <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Terms of Service</a>
-      <a class="text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps" href="#">Help Center</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  document.querySelectorAll('.masonry-grid > div').forEach((card) => {
-    card.addEventListener('mouseenter', () => {
-      card.style.borderColor = '#C9A66B';
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.borderColor = '#E2D3BC';
-    });
-  });
-
-  const tabs = document.querySelectorAll('nav a');
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', (e) => {
-      if (tab.getAttribute('href') !== '#') {
-        return;
-      }
-
-      e.preventDefault();
-      tabs.forEach((t) => {
-        t.className = 'text-text-muted hover:text-primary transition-colors font-label-caps text-label-caps';
-      });
-      tab.className = 'text-primary border-b-2 border-primary pb-1 font-bold font-label-caps text-label-caps';
-    });
-  });
-</script>
+      <div class="rounded-xl border bg-white p-4">
+        <h2 class="text-xl font-bold text-[#284726]">Most Selected Produce</h2>
+        <div class="mt-3 space-y-2 text-sm">
+          <% topProduceRows.forEach(function(row){ %>
+            <div class="flex items-center justify-between rounded border p-2">
+              <span><%= row.name %></span>
+              <strong><%= row.selectedCount %></strong>
+            </div>
+          <% }) %>
+          <% if (!topProduceRows.length) { %><p class="text-gray-500">No produce selections yet.</p><% } %>
+        </div>
+      </div>
+    </section>
+  </main>
 </body>
 </html>

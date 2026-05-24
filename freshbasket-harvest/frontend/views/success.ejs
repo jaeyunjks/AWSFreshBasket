@@ -1,39 +1,35 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title><%= pageTitle || 'Request Submitted' %></title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { primary: '#284726', secondary: '#785838', surface: '#FFF8EC', borderSoft: '#E2D3BC' }, fontFamily: { display: ['Playfair Display'], body: ['Manrope'] } } } };
-  </script>
 </head>
-<body class="bg-[#F6EFE3] font-body text-[#2B2118] min-h-screen flex items-center justify-center p-6">
-  <main class="w-full max-w-2xl rounded-3xl border border-borderSoft bg-surface p-10 text-center shadow-[0_14px_40px_rgba(82,61,39,0.1)]">
-    <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary text-4xl">✓</div>
-    <p class="text-xs font-bold uppercase tracking-[0.22em] text-secondary">Request Submitted</p>
-    <h1 class="mt-3 font-display text-5xl text-primary">Thank You</h1>
-    <p class="mt-4 text-lg text-[#746A5E]">Your FreshBasket harvest request has been recorded in our mock system.</p>
+<body class="bg-[#F6EFE3] p-6 text-[#2B2118]">
+  <main class="mx-auto max-w-2xl rounded-2xl border bg-white p-8">
+    <h1 class="text-3xl font-bold text-[#284726]">Request Submitted</h1>
+    <p class="mt-2 text-gray-600">Your request was saved to MySQL.</p>
 
-    <div class="mx-auto mt-8 max-w-md rounded-2xl border border-borderSoft bg-white px-5 py-4">
-      <p class="text-sm uppercase tracking-[0.12em] text-[#746A5E]">Request ID</p>
-      <p class="mt-1 font-display text-3xl text-primary">#<%= requestId %></p>
+    <div class="mt-5 space-y-2 rounded-xl border p-4 text-sm">
+      <p><strong>Request ID:</strong> #<%= submittedRequest.id %></p>
+      <p><strong>Box Size:</strong> <%= submittedRequest.boxSize %></p>
+      <p><strong>Estimated Total:</strong> $<%= Number(submittedRequest.estimatedTotal).toFixed(2) %></p>
+      <p><strong>Suburb:</strong> <%= submittedRequest.suburb %></p>
+      <p><strong>Status:</strong> <%= submittedRequest.status %></p>
+      <div>
+        <p><strong>Selected Items:</strong></p>
+        <ul class="ml-4 list-disc">
+          <% submittedRequest.selectedItems.forEach(function(item) { %>
+            <li><%= item.name %></li>
+          <% }) %>
+        </ul>
+      </div>
     </div>
 
-    <% if (submittedRequest) { %>
-      <div class="mx-auto mt-5 max-w-md rounded-2xl border border-borderSoft bg-[#fffaf1] px-5 py-4 text-left">
-        <p class="text-sm"><strong>Name:</strong> <%= submittedRequest.customerName %></p>
-        <p class="text-sm"><strong>Suburb:</strong> <%= submittedRequest.suburb %></p>
-        <p class="text-sm"><strong>Status:</strong> <%= submittedRequest.status %></p>
-        <p class="text-sm"><strong>Total:</strong> $<%= Number(submittedRequest.estimatedTotal).toFixed(2) %></p>
-      </div>
-    <% } %>
-
-    <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center">
-      <a href="/my-requests" class="rounded-xl bg-primary px-6 py-3 text-sm font-bold tracking-[0.14em] text-white hover:opacity-95">VIEW MY REQUESTS</a>
-      <a href="/builder" class="rounded-xl border border-borderSoft bg-white px-6 py-3 text-sm font-bold tracking-[0.14em] text-primary hover:bg-[#faf4e8]">BUILD ANOTHER BOX</a>
+    <div class="mt-6 flex gap-3">
+      <a href="/my-requests" class="rounded-lg bg-[#284726] px-4 py-2 text-white">My Requests</a>
+      <a href="/builder" class="rounded-lg border px-4 py-2">Build Another</a>
     </div>
   </main>
 </body>

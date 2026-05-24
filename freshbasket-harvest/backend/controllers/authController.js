@@ -22,7 +22,7 @@ function postLogin(req, res) {
     role: user.role
   };
 
-  return res.redirect(user.role === 'admin' ? '/admin' : '/builder');
+  return res.redirect(user.role === 'admin' ? '/admin' : '/');
 }
 
 function logout(req, res, next) {

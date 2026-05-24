@@ -9,7 +9,7 @@ function getLandingPage(req, res) {
 
 function getLoginPage(req, res) {
   if (req.session?.user) {
-    const redirectPath = req.session.user.role === 'admin' ? '/admin' : '/builder';
+    const redirectPath = req.session.user.role === 'admin' ? '/admin' : '/';
     return res.redirect(redirectPath);
   }
 
@@ -24,13 +24,47 @@ function getLoginPage(req, res) {
 }
 
 async function getBuilderPage(req, res, next) {
+  let produceItems = [];
+
+  try {
+    produceItems = await produceModel.getAllProduceItems();
+  } catch (error) {
+    console.error('Failed to load produce items for builder page:', error);
+  }
+
+  return res.render('builder', {
+    pageTitle: 'Harvest Box Builder',
+    produceItems,
+    errorMessage: req.query.error ? decodeURIComponent(req.query.error) : null,
+    selectedItems: [],
+    selectedBoxSize: req.query.boxSize || 'Medium',
+    estimatedTotal: 0
+  });
+}
+
+async function postReviewPage(req, res, next) {
   try {
     const produceItems = await produceModel.getAllProduceItems();
+    const selectedProduceIds = requestModel.parseProduceIds(req.body.selectedProduceIds);
+    const boxSize = req.body.boxSize || 'Medium';
 
-    return res.render('builder', {
-      pageTitle: 'Harvest Box Builder',
-      produceItems
-    });
+    if (!selectedProduceIds.length || !['Small', 'Medium', 'Family'].includes(boxSize)) {
+      return res.render('builder', {
+        pageTitle: 'Harvest Box Builder',
+        produceItems,
+        errorMessage: 'Please choose a box size and at least one produce item before continuing.',
+        selectedItems: [],
+        selectedBoxSize: boxSize,
+        estimatedTotal: 0
+      });
+    }
+
+    req.session.reviewDraft = {
+      boxSize,
+      selectedProduceIds
+    };
+
+    return res.redirect('/review');
   } catch (error) {
     return next(error);
   }
@@ -38,23 +72,55 @@ async function getBuilderPage(req, res, next) {
 
 async function getReviewPage(req, res, next) {
   try {
-    const reviewData = await requestModel.getReviewDetails('Medium');
+    const draft = req.session.reviewDraft;
+    if (!draft?.selectedProduceIds?.length) {
+      return res.redirect('/builder?error=' + encodeURIComponent('Please select produce in the builder first.'));
+    }
+
+    const reviewData = await requestModel.getReviewDetails(draft.boxSize, draft.selectedProduceIds);
+
+    if (!reviewData.selectedItems.length) {
+      return res.redirect('/builder?error=' + encodeURIComponent('Your selected produce is no longer available. Please choose again.'));
+    }
 
     return res.render('review', {
       pageTitle: 'Review Your Harvest Box',
-      reviewData
+      reviewData,
+      formData: req.session.reviewFormData || {},
+      errorMessage: req.session.reviewError || ''
     });
   } catch (error) {
     return next(error);
+  } finally {
+    req.session.reviewError = '';
   }
 }
 
 async function createRequest(req, res, next) {
   try {
-    const requestId = await requestModel.createRequest({
+    const draft = req.session.reviewDraft;
+    const payload = {
       ...req.body,
+      boxSize: draft?.boxSize || req.body.boxSize,
+      selectedProduceIds: draft?.selectedProduceIds || req.body.selectedProduceIds,
       createdBy: req.session?.user?.email || 'guest'
-    });
+    };
+
+    const errors = requestModel.validateRequestInput(payload);
+    if (errors.length) {
+      req.session.reviewError = errors[0];
+      req.session.reviewFormData = {
+        fullName: req.body.fullName,
+        phone: req.body.phone,
+        deliverySuburb: req.body.deliverySuburb,
+        notes: req.body.notes
+      };
+      return res.redirect('/review');
+    }
+
+    const requestId = await requestModel.createRequest(payload);
+    req.session.reviewDraft = null;
+    req.session.reviewFormData = null;
 
     return res.redirect(`/success/${requestId}`);
   } catch (error) {
@@ -64,11 +130,32 @@ async function createRequest(req, res, next) {
 
 async function getSuccessPage(req, res, next) {
   try {
-    const submittedRequest = await requestModel.getRequestById(req.params.id);
+    const requestId = Number(req.params.id);
+    if (!Number.isInteger(requestId) || requestId <= 0) {
+      return res.status(404).render('404', {
+        pageTitle: 'Request Not Found',
+        message: 'That request ID is invalid.'
+      });
+    }
+
+    const submittedRequest = await requestModel.getRequestById(requestId);
+    if (!submittedRequest) {
+      return res.status(404).render('404', {
+        pageTitle: 'Request Not Found',
+        message: 'We could not find that request.'
+      });
+    }
+
+    if (submittedRequest.customerEmail !== req.session?.user?.email) {
+      return res.status(403).render('404', {
+        pageTitle: 'Request Not Found',
+        message: 'You cannot view another customer request.'
+      });
+    }
 
     return res.render('success', {
       pageTitle: 'Request Submitted',
-      requestId: req.params.id,
+      requestId,
       submittedRequest
     });
   } catch (error) {
@@ -79,14 +166,105 @@ async function getSuccessPage(req, res, next) {
 async function getMyRequestsPage(req, res, next) {
   try {
     const email = req.session?.user?.email;
-    const requests = email
-      ? await requestModel.getRequestsByEmail(email)
-      : await requestModel.getAllRequests();
+    const requests = await requestModel.getRequestsByEmail(email);
 
     return res.render('my-requests', {
       pageTitle: 'My Requests',
-      requests
+      requests,
+      statusMessage: req.query.message ? decodeURIComponent(req.query.message) : ''
     });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function getEditRequestPage(req, res, next) {
+  try {
+    const requestId = Number(req.params.id);
+    const email = req.session?.user?.email;
+
+    if (!Number.isInteger(requestId) || requestId <= 0) {
+      return res.status(404).render('404', { pageTitle: 'Request Not Found', message: 'Invalid request ID.' });
+    }
+
+    const request = await requestModel.getCustomerRequestById(requestId, email);
+    if (!request) {
+      return res.status(404).render('404', { pageTitle: 'Request Not Found', message: 'Request not found.' });
+    }
+
+    if (request.status !== 'Pending') {
+      return res.redirect('/my-requests?message=' + encodeURIComponent('Only Pending requests can be edited.'));
+    }
+
+    const produceItems = await produceModel.getAllProduceItems();
+
+    return res.render('edit-request', {
+      pageTitle: `Edit Request #${request.id}`,
+      request,
+      produceItems,
+      errorMessage: req.query.error ? decodeURIComponent(req.query.error) : ''
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function postEditRequest(req, res, next) {
+  try {
+    const requestId = Number(req.params.id);
+    const email = req.session?.user?.email;
+
+    const payload = {
+      phone: req.body.phone,
+      deliverySuburb: req.body.deliverySuburb,
+      notes: req.body.notes,
+      boxSize: req.body.boxSize,
+      selectedProduceIds: req.body.selectedProduceIds,
+      fullName: 'placeholder'
+    };
+
+    const errors = [];
+    if (!String(payload.phone || '').trim()) errors.push('Phone is required.');
+    if (!String(payload.deliverySuburb || '').trim()) errors.push('Delivery suburb is required.');
+    if (!['Small', 'Medium', 'Family'].includes(payload.boxSize)) errors.push('Please choose a valid box size.');
+    if (!requestModel.parseProduceIds(payload.selectedProduceIds).length) errors.push('Please select at least one produce item.');
+
+    if (errors.length) {
+      return res.redirect(`/requests/${requestId}/edit?error=${encodeURIComponent(errors[0])}`);
+    }
+
+    const result = await requestModel.updateCustomerRequest(requestId, email, payload);
+
+    if (!result.ok && result.reason === 'not_editable') {
+      return res.redirect('/my-requests?message=' + encodeURIComponent('Only Pending requests can be edited.'));
+    }
+
+    if (!result.ok) {
+      return res.status(404).render('404', { pageTitle: 'Request Not Found', message: 'Request not found.' });
+    }
+
+    return res.redirect('/my-requests?message=' + encodeURIComponent(`Request #${requestId} updated.`));
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function cancelRequest(req, res, next) {
+  try {
+    const requestId = Number(req.params.id);
+    const email = req.session?.user?.email;
+
+    const result = await requestModel.cancelCustomerRequest(requestId, email);
+
+    if (!result.ok && result.reason === 'not_editable') {
+      return res.redirect('/my-requests?message=' + encodeURIComponent('Only Pending requests can be cancelled.'));
+    }
+
+    if (!result.ok) {
+      return res.status(404).render('404', { pageTitle: 'Request Not Found', message: 'Request not found.' });
+    }
+
+    return res.redirect('/my-requests?message=' + encodeURIComponent(`Request #${requestId} cancelled.`));
   } catch (error) {
     return next(error);
   }
@@ -96,8 +274,12 @@ module.exports = {
   getLandingPage,
   getLoginPage,
   getBuilderPage,
+  postReviewPage,
   getReviewPage,
   createRequest,
   getSuccessPage,
-  getMyRequestsPage
+  getMyRequestsPage,
+  getEditRequestPage,
+  postEditRequest,
+  cancelRequest
 };

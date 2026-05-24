@@ -1,65 +1,52 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title><%= pageTitle || 'My Requests' %></title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { primary: '#284726', secondary: '#785838', surface: '#FFF8EC', borderSoft: '#E2D3BC', textMuted: '#746A5E' },
-          fontFamily: { display: ['Playfair Display'], body: ['Manrope'] }
-        }
-      }
-    };
-  </script>
 </head>
-<body class="bg-[#F6EFE3] font-body text-[#2B2118]">
-  <header class="border-b border-borderSoft bg-surface/90 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-      <a href="/" class="font-display text-3xl text-primary">FreshBasket Harvest</a>
-      <div class="flex items-center gap-3">
-        <a href="/builder" class="text-sm text-textMuted hover:text-primary">Builder</a>
-        <% if (currentUser) { %>
-          <span class="rounded-full border border-borderSoft bg-white px-3 py-1 text-xs"><%= currentUser.email %></span>
-          <form action="/logout" method="post"><button class="rounded-full bg-primary px-3 py-1 text-xs text-white" type="submit">Logout</button></form>
-        <% } %>
-      </div>
+<body class="bg-[#F6EFE3] text-[#2B2118]">
+  <main class="mx-auto max-w-7xl px-6 py-8">
+    <div class="mb-6 flex items-center justify-between">
+      <h1 class="text-4xl font-bold text-[#284726]">My Requests</h1>
+      <a href="/builder" class="rounded-lg border px-4 py-2">New Box</a>
     </div>
-  </header>
 
-  <main class="mx-auto max-w-7xl px-6 py-10">
-    <h1 class="font-display text-5xl text-primary">My Requests</h1>
-    <p class="mt-2 text-textMuted">Track your mock harvest box submissions and status updates.</p>
+    <% if (statusMessage) { %>
+      <div class="mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-green-700"><%= statusMessage %></div>
+    <% } %>
 
-    <div class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       <% requests.forEach(function(request) { %>
-        <% const statusClassMap = { Pending: 'bg-amber-100 text-amber-800', Confirmed: 'bg-blue-100 text-blue-800', Preparing: 'bg-orange-100 text-orange-800', Ready: 'bg-emerald-100 text-emerald-800', Completed: 'bg-green-100 text-green-800', Cancelled: 'bg-red-100 text-red-800' }; %>
-        <article class="rounded-2xl border border-borderSoft bg-surface p-6 shadow-[0_10px_26px_rgba(82,61,39,0.08)]">
-          <div class="mb-4 flex items-start justify-between">
-            <div>
-              <p class="text-xs uppercase tracking-[0.15em] text-textMuted">Request #<%= request.id %></p>
-              <h2 class="mt-1 font-display text-2xl text-primary"><%= request.boxSize %> Box</h2>
-            </div>
-            <span class="rounded-full px-3 py-1 text-xs font-semibold <%= statusClassMap[request.status] || 'bg-gray-100 text-gray-700' %>"><%= request.status %></span>
+        <% const editable = request.status === 'Pending'; %>
+        <article class="rounded-xl border bg-white p-4">
+          <div class="mb-2 flex justify-between">
+            <strong>#<%= request.id %></strong>
+            <span class="text-xs"><%= request.status %></span>
           </div>
+          <p class="text-sm"><strong>Box:</strong> <%= request.boxSize %></p>
+          <p class="text-sm"><strong>Total:</strong> $<%= Number(request.estimatedTotal).toFixed(2) %></p>
+          <p class="text-sm"><strong>Suburb:</strong> <%= request.suburb %></p>
+          <p class="text-sm"><strong>Created:</strong> <%= new Date(request.createdAt).toLocaleString('en-AU') %></p>
 
-          <div class="space-y-2 text-sm text-textMuted">
-            <p><strong class="text-[#2B2118]">Customer:</strong> <%= request.customerName %></p>
-            <p><strong class="text-[#2B2118]">Suburb:</strong> <%= request.suburb %></p>
-            <p><strong class="text-[#2B2118]">Total:</strong> $<%= Number(request.estimatedTotal).toFixed(2) %></p>
-          </div>
-
-          <div class="mt-4 border-t border-dashed border-borderSoft pt-4">
-            <p class="mb-2 text-xs uppercase tracking-[0.15em] text-textMuted">Selected Produce</p>
-            <ul class="space-y-1 text-sm">
-              <% request.selectedItems.slice(0, 3).forEach(function(item) { %>
-                <li>• <%= item.quantity %> <%= item.name %></li>
+          <div class="mt-3">
+            <p class="text-xs font-semibold uppercase text-gray-500">Selected (<%= request.selectedItems.length %>)</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <% request.selectedItems.slice(0, 4).forEach(function(item) { %>
+                <span class="rounded border px-2 py-1 text-xs"><%= item.name %></span>
               <% }) %>
-            </ul>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a href="/success/<%= request.id %>" class="rounded border px-3 py-1 text-sm">View details</a>
+            <% if (editable) { %>
+              <a href="/requests/<%= request.id %>/edit" class="rounded border px-3 py-1 text-sm">Edit request</a>
+              <form action="/requests/<%= request.id %>/cancel" method="post" onsubmit="return confirm('Cancel this pending request?');">
+                <button class="rounded border border-red-300 px-3 py-1 text-sm text-red-700" type="submit">Cancel request</button>
+              </form>
+            <% } %>
           </div>
         </article>
       <% }) %>

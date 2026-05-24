@@ -12,7 +12,7 @@ function requireAdmin(req, res, next) {
   }
 
   if (req.session.user.role !== 'admin') {
-    return res.redirect('/builder');
+    return res.redirect('/');
   }
 
   return next();

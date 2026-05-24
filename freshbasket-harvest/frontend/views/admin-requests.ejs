@@ -1,89 +1,61 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title><%= pageTitle || 'Manage Box Requests' %></title>
   <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"/>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#284726',
-            secondary: '#785838',
-            accent: '#C9A66B',
-            surface: '#FFF8EC',
-            borderSoft: '#E2D3BC',
-            textMuted: '#746A5E'
-          },
-          fontFamily: {
-            display: ['Playfair Display'],
-            body: ['Manrope']
-          }
-        }
-      }
-    };
-  </script>
 </head>
-<body class="bg-[#F6EFE3] font-body text-[#2B2118]">
-  <header class="sticky top-0 z-50 border-b border-borderSoft bg-surface/95 backdrop-blur">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-      <div>
-        <p class="text-xs font-bold uppercase tracking-[0.18em] text-secondary">FreshBasket Staff Portal</p>
-        <h1 class="font-display text-3xl text-primary">Manage Box Requests</h1>
-      </div>
-      <div class="flex items-center gap-3 text-sm">
-        <a href="/admin" class="rounded-full border border-borderSoft bg-white px-3 py-1 hover:border-primary">Dashboard</a>
-        <% if (currentUser) { %>
-          <span class="rounded-full border border-borderSoft bg-white px-3 py-1"><%= currentUser.email %> · <%= currentUser.role %></span>
-          <form action="/logout" method="post"><button type="submit" class="rounded-full bg-primary px-3 py-1 text-white">Logout</button></form>
-        <% } %>
-      </div>
-    </div>
-  </header>
-
+<body class="bg-[#F6EFE3] text-[#2B2118]">
   <main class="mx-auto max-w-7xl px-6 py-8">
-    <div class="mb-6 rounded-2xl border border-borderSoft bg-surface p-5 shadow-[0_12px_34px_rgba(82,61,39,0.08)]">
-      <p class="text-sm text-textMuted">Review request details and update fulfilment status using mock behavior (no database integration yet).</p>
+    <div class="mb-6 flex items-center justify-between">
+      <h1 class="text-4xl font-bold text-[#284726]">Manage Box Requests</h1>
+      <a href="/admin" class="rounded-lg border px-4 py-2">Dashboard</a>
     </div>
 
-    <div class="grid gap-5 lg:grid-cols-2">
+    <% if (statusMessage) { %>
+      <div class="mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-green-700"><%= statusMessage %></div>
+    <% } %>
+
+    <form method="get" action="/admin/requests" class="mb-4 flex items-center gap-3 rounded-xl border bg-white p-4">
+      <label class="text-sm font-semibold">Filter status</label>
+      <select name="status" class="rounded-lg border px-3 py-2">
+        <option value="">All</option>
+        <% statusOptions.forEach(function(option) { %>
+          <option value="<%= option %>" <%= statusFilter === option ? 'selected' : '' %>><%= option %></option>
+        <% }) %>
+      </select>
+      <button type="submit" class="rounded-lg bg-[#284726] px-4 py-2 text-white">Apply</button>
+    </form>
+
+    <div class="grid gap-4 lg:grid-cols-2">
       <% requests.forEach(function(request) { %>
-        <% const statusClassMap = { Pending: 'bg-amber-100 text-amber-800', Confirmed: 'bg-blue-100 text-blue-800', Preparing: 'bg-orange-100 text-orange-800', Ready: 'bg-emerald-100 text-emerald-800', Completed: 'bg-green-100 text-green-800', Cancelled: 'bg-red-100 text-red-800' }; %>
-        <article class="rounded-2xl border border-borderSoft bg-surface p-6 shadow-[0_10px_30px_rgba(82,61,39,0.07)]">
-          <div class="mb-5 flex items-start justify-between gap-3">
-            <div>
-              <p class="text-xs uppercase tracking-[0.16em] text-textMuted">Request #<%= request.id %></p>
-              <h2 class="mt-1 font-display text-2xl text-primary"><%= request.customerName %></h2>
-              <p class="text-sm text-textMuted"><%= request.suburb %> · <%= request.phone %></p>
-            </div>
-            <span class="rounded-full px-3 py-1 text-xs font-semibold <%= statusClassMap[request.status] || 'bg-gray-100 text-gray-700' %>"><%= request.status %></span>
+        <article class="rounded-xl border bg-white p-4">
+          <div class="mb-2 flex items-center justify-between">
+            <strong>#<%= request.id %> · <%= request.customerName %></strong>
+            <span class="text-xs"><%= request.status %></span>
           </div>
+          <p class="text-sm"><strong>Box:</strong> <%= request.boxSize %></p>
+          <p class="text-sm"><strong>Suburb:</strong> <%= request.suburb %></p>
+          <p class="text-sm"><strong>Total:</strong> $<%= Number(request.estimatedTotal).toFixed(2) %></p>
+          <p class="text-sm"><strong>Created:</strong> <%= new Date(request.createdAt).toLocaleString('en-AU') %></p>
 
-          <div class="mb-4 grid gap-2 rounded-xl border border-borderSoft bg-white p-4 text-sm">
-            <p><strong class="text-primary">Box Size:</strong> <%= request.boxSize %></p>
-            <p><strong class="text-primary">Estimated Total:</strong> $<%= Number(request.estimatedTotal).toFixed(2) %></p>
-            <p><strong class="text-primary">Notes:</strong> <span class="text-textMuted"><%= request.notes %></span></p>
-          </div>
-
-          <div class="mb-5 rounded-xl border border-borderSoft bg-[#fffdf8] p-4">
-            <p class="mb-2 text-xs uppercase tracking-[0.15em] text-textMuted">Selected Items</p>
-            <ul class="space-y-1 text-sm">
+          <div class="mt-3">
+            <p class="text-xs font-semibold uppercase text-gray-500">Selected Items</p>
+            <div class="mt-2 flex flex-wrap gap-2">
               <% request.selectedItems.forEach(function(item) { %>
-                <li>• <%= item.quantity %> <%= item.name %></li>
+                <span class="rounded border px-2 py-1 text-xs"><%= item.name %></span>
               <% }) %>
-            </ul>
+            </div>
           </div>
 
-          <form action="/admin/requests/<%= request.id %>/status" method="post" class="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <select name="status" class="w-full rounded-xl border-borderSoft bg-white px-4 py-3 focus:border-primary focus:ring-primary">
+          <form action="/admin/requests/<%= request.id %>/status" method="post" class="mt-4 flex gap-2">
+            <select name="status" class="flex-1 rounded-lg border px-3 py-2">
               <% statusOptions.forEach(function(option) { %>
                 <option value="<%= option %>" <%= request.status === option ? 'selected' : '' %>><%= option %></option>
               <% }) %>
             </select>
-            <button type="submit" class="rounded-xl bg-primary px-5 py-3 text-sm font-bold tracking-[0.12em] text-white hover:opacity-95">UPDATE STATUS</button>
+            <button type="submit" class="rounded-lg bg-[#284726] px-3 py-2 text-sm font-bold text-white">Update</button>
           </form>
         </article>
       <% }) %>
