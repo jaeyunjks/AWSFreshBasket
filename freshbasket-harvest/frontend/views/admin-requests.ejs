@@ -1,45 +1,140 @@
 <!DOCTYPE html>
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title><%= pageTitle || 'Manage Box Requests | FreshBasket Harvest' %></title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script>
-tailwind.config={theme:{extend:{colors:{primary:'#284726',secondary:'#785838',accent:'#C9A66B',surface:'#FFF8EC','border-soft':'#E2D3BC','text-muted':'#746A5E','surface-container-low':'#faf3e7','surface-container':'#f4ede1','surface-container-high':'#eee7db','primary-container':'#3f5f3b',success:'#4F7747',error:'#9C4A3D'},fontFamily:{display:['Playfair Display'],body:['Manrope']}}}};
-</script>
-<style>
-body{background:#F6EFE3;color:#1e1b14;font-family:'Manrope',sans-serif}.artisan-shadow{box-shadow:0 12px 40px rgba(82,61,39,.08)}.status-amber{background:#FDF2D0;color:#855C0D}.status-olive{background:#E7F0E5;color:#284726}.status-bronze{background:#F7E7D5;color:#795939}.status-gold{background:#FFF3C4;color:#9E7D00}.status-leaf{background:#E9F5E6;color:#4F7747}.status-red{background:#fde8e8;color:#9C4A3D}.custom-scrollbar::-webkit-scrollbar{width:6px}.custom-scrollbar::-webkit-scrollbar-thumb{background:#E2D3BC;border-radius:10px}
-</style>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>
+    <%= pageTitle || 'Manage Box Requests | FreshBasket Harvest' %>
+  </title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = { theme: { extend: { colors: { primary: '#284726', secondary: '#785838', accent: '#C9A66B', surface: '#FFF8EC', 'border-soft': '#E2D3BC', 'text-muted': '#746A5E', 'surface-container-low': '#faf3e7', 'surface-container': '#f4ede1', 'surface-container-high': '#eee7db', 'primary-container': '#3f5f3b', success: '#4F7747', error: '#9C4A3D' }, fontFamily: { display: ['Playfair Display'], body: ['Manrope'] } } } };
+  </script>
+  <style>
+    body {
+      background: #F6EFE3;
+      color: #1e1b14;
+      font-family: 'Manrope', sans-serif
+    }
+
+    .artisan-shadow {
+      box-shadow: 0 12px 40px rgba(82, 61, 39, .08)
+    }
+
+    .status-amber {
+      background: #FDF2D0;
+      color: #855C0D
+    }
+
+    .status-olive {
+      background: #E7F0E5;
+      color: #284726
+    }
+
+    .status-bronze {
+      background: #F7E7D5;
+      color: #795939
+    }
+
+    .status-gold {
+      background: #FFF3C4;
+      color: #9E7D00
+    }
+
+    .status-leaf {
+      background: #E9F5E6;
+      color: #4F7747
+    }
+
+    .status-red {
+      background: #fde8e8;
+      color: #9C4A3D
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #E2D3BC;
+      border-radius: 10px
+    }
+  </style>
 </head>
+
 <body class="min-h-screen flex flex-col">
-<header class="bg-surface sticky top-0 z-50 border-b border-border-soft">
-  <div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
-    <div class="flex items-center gap-8"><a href="/admin" class="font-display text-3xl font-bold text-primary">FreshBasket Harvest</a><nav class="hidden md:flex gap-6 items-center"><a class="text-text-muted hover:text-primary transition-colors text-xs tracking-widest" href="/admin">Overview</a><a class="text-primary border-b-2 border-primary pb-1 font-bold text-xs tracking-widest" href="/admin/requests">Requests</a></nav></div>
-    <div class="flex items-center gap-3"><% if (currentUser) { %><span class="hidden md:inline rounded-full border border-border-soft bg-surface px-3 py-1 text-[11px] text-text-muted"><%= currentUser.email %> · <%= currentUser.role %></span><form action="/logout" method="post"><button type="submit" class="rounded-full bg-primary px-3 py-1 text-[11px] text-white">Logout</button></form><% } %></div>
-  </div>
-</header>
+  <header class="bg-surface sticky top-0 z-50 border-b border-border-soft">
+    <div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+      <div class="flex items-center gap-8"><a href="/admin"
+          class="font-display text-3xl font-bold text-primary">FreshBasket Harvest</a>
+        <nav class="hidden md:flex gap-6 items-center"><a
+            class="text-text-muted hover:text-primary transition-colors text-xs tracking-widest"
+            href="/admin">Overview</a><a
+            class="text-primary border-b-2 border-primary pb-1 font-bold text-xs tracking-widest"
+            href="/admin/requests">Requests</a></nav>
+      </div>
+      <div class="flex items-center gap-3">
+        <% if (currentUser) { %><span
+            class="hidden md:inline rounded-full border border-border-soft bg-surface px-3 py-1 text-[11px] text-text-muted">
+            <%= currentUser.email %> · <%= currentUser.role %>
+          </span>
+          <form action="/logout" method="post"><button type="submit"
+              class="rounded-full bg-primary px-3 py-1 text-[11px] text-white">Logout</button></form>
+          <% } %>
+      </div>
+    </div>
+  </header>
 
-<main class="flex-1 max-w-7xl mx-auto w-full px-8 py-6 flex flex-col gap-6 overflow-hidden">
-  <div class="flex justify-between items-end"><div><p class="text-xs tracking-widest uppercase text-secondary mb-1">FULFILMENT</p><h2 class="font-display text-4xl text-[#2B2118]">Manage box requests.</h2></div><a href="/admin" class="flex items-center gap-2 px-6 py-2.5 bg-surface border border-border-soft text-primary rounded-lg font-bold hover:bg-surface-container-high transition-all artisan-shadow text-xs tracking-widest">BACK TO OVERVIEW</a></div>
+  <main class="flex-1 max-w-7xl mx-auto w-full px-8 py-6 flex flex-col gap-6 overflow-hidden">
+    <div class="flex justify-between items-end">
+      <div>
+        <p class="text-xs tracking-widest uppercase text-secondary mb-1">FULFILMENT</p>
+        <h2 class="font-display text-4xl text-[#2B2118]">Manage box requests.</h2>
+      </div><a href="/admin"
+        class="flex items-center gap-2 px-6 py-2.5 bg-surface border border-border-soft text-primary rounded-lg font-bold hover:bg-surface-container-high transition-all artisan-shadow text-xs tracking-widest">BACK
+        TO OVERVIEW</a>
+    </div>
 
-  <% if (statusMessage) { %><div class="rounded-lg border border-green-200 bg-green-50 p-3 text-green-700"><%= statusMessage %></div><% } %>
+    <% if (statusMessage) { %>
+      <div class="rounded-lg border border-green-200 bg-green-50 p-3 text-green-700">
+        <%= statusMessage %>
+      </div>
+      <% } %>
 
-  <div class="flex gap-3 overflow-x-auto pb-2">
-    <% const filterLabels = ['All', 'Pending', 'Confirmed', 'Preparing', 'Ready', 'Completed', 'Cancelled']; %>
-    <% filterLabels.forEach(function(label){ const active = (label==='All' && !statusFilter) || statusFilter===label; const url = label==='All' ? '/admin/requests' : `/admin/requests?status=${encodeURIComponent(label)}`; %>
-      <a href="<%= url %>" class="px-6 py-2 rounded-full text-[11px] tracking-widest <%= active ? 'bg-primary text-white artisan-shadow' : 'bg-surface border border-border-soft text-text-muted hover:bg-surface-container-high' %>"><%= label.toUpperCase() %></a>
-    <% }) %>
-  </div>
+        <div class="flex gap-3 overflow-x-auto pb-2">
+          <% const filterLabels=['All', 'Pending' , 'Confirmed' , 'Preparing' , 'Ready' , 'Completed' , 'Cancelled' ];
+            %>
+            <% filterLabels.forEach(function(label){ const active=(label==='All' && !statusFilter) ||
+              statusFilter===label; const url=label==='All' ? '/admin/requests' :
+              `/admin/requests?status=${encodeURIComponent(label)}`; %>
+              <a href="<%= url %>"
+                class="px-6 py-2 rounded-full text-[11px] tracking-widest <%= active ? 'bg-primary text-white artisan-shadow' : 'bg-surface border border-border-soft text-text-muted hover:bg-surface-container-high' %>">
+                <%= label.toUpperCase() %>
+              </a>
+              <% }) %>
+        </div>
 
-  <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-0">
-    <div class="lg:col-span-7 overflow-y-auto custom-scrollbar pr-2 space-y-4">
-      <% requests.forEach(function(request){ const isActive = selectedRequest && Number(selectedRequest.id)===Number(request.id); const itemCount = request.selectedItems.length; const statusClass = request.status === 'Pending' ? 'status-amber' : request.status === 'Confirmed' ? 'status-olive' : request.status === 'Preparing' ? 'status-bronze' : request.status === 'Ready' ? 'status-gold' : request.status === 'Completed' ? 'status-leaf' : 'status-red'; %>
-        <a href="/admin/requests?<%= statusFilter ? `status=${encodeURIComponent(statusFilter)}&` : '' %>requestId=<%= request.id %>" class="block bg-surface artisan-shadow rounded-xl p-6 transition-transform hover:-translate-y-0.5 cursor-pointer <%= isActive ? 'border-2 border-primary' : 'border border-border-soft' %>">
-          <div class="flex justify-between items-start mb-4">
-            <div class="flex gap-4">
-              <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold"><%= (request.customerName || '?').split(' ').map((s)=>s[0]).join('').slice(0,2).toUpperCase() %></div>
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 min-h-0">
+          <div class="lg:col-span-7 overflow-y-auto custom-scrollbar pr-2 space-y-4">
+            <% requests.forEach(function(request){ const isActive=selectedRequest &&
+              Number(selectedRequest.id)===Number(request.id); const itemCount=request.selectedItems.length; const
+              statusClass=request.status==='Pending' ? 'status-amber' : request.status==='Confirmed' ? 'status-olive' :
+              request.status==='Preparing' ? 'status-bronze' : request.status==='Ready' ? 'status-gold' :
+              request.status==='Completed' ? 'status-leaf' : 'status-red' ; %>
+              <a href="/admin/requests?<%= statusFilter ? `status=${encodeURIComponent(statusFilter)}&` : '' %>requestId=<%= request.id %>"
+                class="block bg-surface artisan-shadow rounded-xl p-6 transition-transform hover:-translate-y-0.5 cursor-pointer <%= isActive ? 'border-2 border-primary' : 'border border-border-soft' %>">
+                <div class="flex justify-between items-start mb-4">
+                  <div class="flex gap-4">
+                    <div
+                      class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold">
+                      <%= (request.customerName || '?'
+                        ).split(' ').map((s)=>s[0]).join('').slice(0,2).toUpperCase() %></div>
               <div>
                 <h4 class="text-lg font-bold"><%= request.customerName %></h4>
                 <p class="text-text-muted text-[11px] tracking-widest"><%= request.suburb %> • #<%= request.id %></p>
@@ -60,61 +155,110 @@ body{background:#F6EFE3;color:#1e1b14;font-family:'Manrope',sans-serif}.artisan-
         <div class="absolute top-0 right-0 p-4"><span class="material-symbols-outlined text-primary-container opacity-20 text-6xl rotate-12">shopping_basket</span></div>
         <div class="relative z-10 flex-1">
           <span class="text-[10px] tracking-widest text-secondary">ACTIVE REVIEW</span>
-          <h3 class="font-display text-3xl text-primary mt-1"><%= selectedRequest.customerName %>'s <%= selectedRequest.boxSize %> Harvest Box</h3>
-          <div class="h-px bg-gradient-to-r from-transparent via-border-soft to-transparent my-6"></div>
+          <h3 class="font-display text-3xl text-primary mt-1"><%= selectedRequest.customerName %>' s
+                        <%=selectedRequest.boxSize %> Harvest Box</h3>
+                        <div class="h-px bg-gradient-to-r from-transparent via-border-soft to-transparent my-6"></div>
 
-          <div class="space-y-6">
-            <div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl border border-border-soft">
-              <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent text-lg font-bold"><%= (selectedRequest.customerName || '?').split(' ').map((s)=>s[0]).join('').slice(0,2).toUpperCase() %></div>
+                        <div class="space-y-6">
+                          <div
+                            class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl border border-border-soft">
+                            <div
+                              class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent text-lg font-bold">
+                              <%= (selectedRequest.customerName || '?' ).split(' ').map((s)=>s[0]).join('').slice(0,2).toUpperCase() %></div>
               <div>
                 <p class="font-bold"><%= selectedRequest.customerName %></p>
-                <p class="text-xs text-text-muted"><%= selectedRequest.phone || 'No phone' %> • <%= selectedRequest.suburb || 'No suburb' %></p>
-                <p class="text-xs text-text-muted"><%= selectedRequest.customerEmail || 'No customer email' %></p>
-              </div>
-            </div>
+                <p class="text-xs text-text-muted"><%= selectedRequest.phone || ' No phone' %> • <%=
+                                  selectedRequest.suburb || 'No suburb' %>
+                                  </p>
+                                  <p class="text-xs text-text-muted">
+                                    <%= selectedRequest.customerEmail || 'No customer email' %>
+                                  </p>
+                            </div>
+                          </div>
 
-            <div>
-              <h5 class="text-[11px] tracking-widest text-text-muted mb-3 uppercase">Request Notes</h5>
-              <p class="bg-surface-container-low p-5 rounded-lg italic border-l-4 border-secondary text-sm"><%= selectedRequest.notes || 'No notes provided.' %></p>
-            </div>
+                          <div>
+                            <h5 class="text-[11px] tracking-widest text-text-muted mb-3 uppercase">Request Notes</h5>
+                            <p
+                              class="bg-surface-container-low p-5 rounded-lg italic border-l-4 border-secondary text-sm">
+                              <%= selectedRequest.notes || 'No notes provided.' %>
+                            </p>
+                          </div>
 
-            <div>
-              <h5 class="text-[11px] tracking-widest text-text-muted mb-4 uppercase">Selected Produce Items</h5>
-              <ul class="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-4">
-                <% selectedRequest.selectedItems.forEach(function(item){ %>
-                  <li class="flex items-center gap-3 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span><span><%= item.quantity %> <%= item.name %></span></li>
-                <% }) %>
-              </ul>
-              <% if (!selectedRequest.selectedItems.length) { %><p class="text-sm text-text-muted">No items found.</p><% } %>
-            </div>
+                          <div>
+                            <h5 class="text-[11px] tracking-widest text-text-muted mb-4 uppercase">Selected Produce
+                              Items</h5>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-4">
+                              <% selectedRequest.selectedItems.forEach(function(item){ %>
+                                <li class="flex items-center gap-3 text-sm"><span
+                                    class="w-1.5 h-1.5 rounded-full bg-primary"></span><span>
+                                    <%= item.quantity %>
+                                      <%= item.name %>
+                                  </span></li>
+                                <% }) %>
+                            </ul>
+                            <% if (!selectedRequest.selectedItems.length) { %>
+                              <p class="text-sm text-text-muted">No items found.</p>
+                              <% } %>
+                          </div>
 
-            <div class="grid grid-cols-2 gap-3 text-sm">
-              <div class="rounded-lg border border-border-soft bg-surface-container-low p-3"><div class="text-[10px] tracking-widest text-text-muted uppercase">Status</div><div class="font-bold"><%= selectedRequest.status %></div></div>
-              <div class="rounded-lg border border-border-soft bg-surface-container-low p-3"><div class="text-[10px] tracking-widest text-text-muted uppercase">Estimated Total</div><div class="font-display text-xl text-primary">$<%= Number(selectedRequest.estimatedTotal).toFixed(2) %></div></div>
-              <div class="rounded-lg border border-border-soft bg-surface-container-low p-3 col-span-2"><div class="text-[10px] tracking-widest text-text-muted uppercase">Created</div><div class="font-bold"><%= new Date(selectedRequest.createdAt).toLocaleString('en-AU') %></div></div>
-            </div>
+                          <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="rounded-lg border border-border-soft bg-surface-container-low p-3">
+                              <div class="text-[10px] tracking-widest text-text-muted uppercase">Status</div>
+                              <div class="font-bold">
+                                <%= selectedRequest.status %>
+                              </div>
+                            </div>
+                            <div class="rounded-lg border border-border-soft bg-surface-container-low p-3">
+                              <div class="text-[10px] tracking-widest text-text-muted uppercase">Estimated Total</div>
+                              <div class="font-display text-xl text-primary">$<%=
+                                  Number(selectedRequest.estimatedTotal).toFixed(2) %>
+                              </div>
+                            </div>
+                            <div class="rounded-lg border border-border-soft bg-surface-container-low p-3 col-span-2">
+                              <div class="text-[10px] tracking-widest text-text-muted uppercase">Created</div>
+                              <div class="font-bold">
+                                <%= new Date(selectedRequest.createdAt).toLocaleString('en-AU') %>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex gap-3 pt-6 border-t border-border-soft">
+                      <form
+                        action="/admin/requests/<%= selectedRequest.id %>/status?<%= statusFilter ? `status=${encodeURIComponent(statusFilter)}` : '' %>"
+                        method="post" class="flex-1 flex gap-2">
+                        <select name="status"
+                          class="flex-1 rounded-lg border border-border-soft bg-white px-3 py-3 text-sm">
+                          <% statusOptions.forEach(function(option) { %>
+                            <option value="<%= option %>" <%=selectedRequest.status===option ? 'selected' : '' %>><%=
+                                option %>
+                            </option>
+                            <% }) %>
+                        </select>
+                        <button type="submit"
+                          class="px-4 py-3 bg-primary text-white rounded-lg font-bold text-xs tracking-widest hover:opacity-95">UPDATE</button>
+                      </form>
+                    </div>
+                  </div>
+                  <% } else { %>
+                    <div class="bg-surface border border-border-soft rounded-xl p-8 text-text-muted">No request
+                      selected.</div>
+                    <% } %>
+                </div>
           </div>
-        </div>
+  </main>
 
-        <div class="mt-8 flex gap-3 pt-6 border-t border-border-soft">
-          <form action="/admin/requests/<%= selectedRequest.id %>/status?<%= statusFilter ? `status=${encodeURIComponent(statusFilter)}` : '' %>" method="post" class="flex-1 flex gap-2">
-            <select name="status" class="flex-1 rounded-lg border border-border-soft bg-white px-3 py-3 text-sm">
-              <% statusOptions.forEach(function(option) { %>
-                <option value="<%= option %>" <%= selectedRequest.status === option ? 'selected' : '' %>><%= option %></option>
-              <% }) %>
-            </select>
-            <button type="submit" class="px-4 py-3 bg-primary text-white rounded-lg font-bold text-xs tracking-widest hover:opacity-95">UPDATE</button>
-          </form>
-        </div>
+  <footer class="bg-surface-container-low border-t border-border-soft">
+    <div class="flex flex-col md:flex-row justify-between items-center px-8 py-5 max-w-7xl mx-auto">
+      <div class="flex items-center gap-4 mb-3 md:mb-0"><span
+          class="font-display text-2xl text-primary">FreshBasket</span><span class="text-text-muted">|</span><span
+          class="text-text-muted text-xs tracking-widest">© 2026 Artisanal Operations Portal</span></div>
+      <div class="flex gap-8"><a class="text-text-muted hover:text-primary text-xs tracking-widest" href="#">Privacy
+          Policy</a><a class="text-text-muted hover:text-primary text-xs tracking-widest" href="#">Support Center</a>
       </div>
-      <% } else { %>
-      <div class="bg-surface border border-border-soft rounded-xl p-8 text-text-muted">No request selected.</div>
-      <% } %>
     </div>
-  </div>
-</main>
+  </footer>
+</body>
 
-<footer class="bg-surface-container-low border-t border-border-soft">
-  <div class="flex flex-col md:flex-row justify-between items-center px-8 py-5 max-w-7xl mx-auto"><div class="flex items-center gap-4 mb-3 md:mb-0"><span class="font-display text-2xl text-primary">FreshBasket</span><span class="text-text-muted">|</span><span class="text-text-muted text-xs tracking-widest">© 2024 Artisanal Operations Portal</span></div><div class="flex gap-8"><a class="text-text-muted hover:text-primary text-xs tracking-widest" href="#">Privacy Policy</a><a class="text-text-muted hover:text-primary text-xs tracking-widest" href="#">Support Center</a></div></div>
-</footer>
-</body></html>
+</html>

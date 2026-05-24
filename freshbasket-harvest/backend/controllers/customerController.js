@@ -56,7 +56,7 @@ async function getBuilderPage(req, res, next) {
   return res.render('builder', {
     pageTitle: 'Harvest Box Builder',
     produceItems,
-    errorMessage: req.query.error ? decodeURIComponent(req.query.error) : null,
+    errorMessage: req.query.error ? decodeURIComponent(req.query.error) : (produceItems.length ? null : 'No produce items are available right now. Please check back soon.'),
     selectedItems: selectedProduceIds,
     selectedBoxSize,
     estimatedTotal
@@ -68,6 +68,17 @@ async function postReviewPage(req, res, next) {
     const produceItems = await produceModel.getAllProduceItems();
     const selectedProduceIds = requestModel.parseProduceIds(req.body.selectedProduceIds);
     const boxSize = req.body.boxSize || 'Medium';
+
+    if (!produceItems.length) {
+      return res.render('builder', {
+        pageTitle: 'Harvest Box Builder',
+        produceItems: [],
+        errorMessage: 'No produce items are available right now. Please check back soon.',
+        selectedItems: [],
+        selectedBoxSize: boxSize,
+        estimatedTotal: 0
+      });
+    }
 
     if (!selectedProduceIds.length || !['Small', 'Medium', 'Family'].includes(boxSize)) {
       return res.render('builder', {
@@ -234,6 +245,9 @@ async function postEditRequest(req, res, next) {
   try {
     const requestId = Number(req.params.id);
     const email = req.session?.user?.email;
+    if (!Number.isInteger(requestId) || requestId <= 0) {
+      return res.redirect('/my-requests?message=' + encodeURIComponent('Invalid request ID.'));
+    }
 
     const payload = {
       phone: req.body.phone,
@@ -274,6 +288,9 @@ async function cancelRequest(req, res, next) {
   try {
     const requestId = Number(req.params.id);
     const email = req.session?.user?.email;
+    if (!Number.isInteger(requestId) || requestId <= 0) {
+      return res.redirect('/my-requests?message=' + encodeURIComponent('Invalid request ID.'));
+    }
 
     const result = await requestModel.cancelCustomerRequest(requestId, email);
 

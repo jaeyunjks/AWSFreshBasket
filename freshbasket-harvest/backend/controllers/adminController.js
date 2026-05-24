@@ -32,7 +32,7 @@ async function getAdminDashboard(req, res, next) {
 
 async function getAdminRequests(req, res, next) {
   try {
-    const statusFilter = req.query.status || '';
+    const statusFilter = requestModel.getStatusOptions().includes(req.query.status) ? req.query.status : '';
     const requests = await requestModel.getAllRequests(statusFilter);
     const selectedRequestId = Number(req.query.requestId || requests?.[0]?.id || 0);
     const selectedRequest = requests.find((request) => Number(request.id) === selectedRequestId) || requests[0] || null;
@@ -53,8 +53,16 @@ async function getAdminRequests(req, res, next) {
 
 async function updateRequestStatus(req, res, next) {
   try {
-    const ok = await requestModel.updateStatus(req.params.id, req.body.status || 'Pending');
-    const message = ok ? `Request #${req.params.id} status updated.` : 'Request not found.';
+    const result = await requestModel.updateStatus(req.params.id, req.body.status || '');
+    let message = `Request #${req.params.id} status updated.`;
+    if (!result.ok && result.reason === 'invalid_status') {
+      message = 'Invalid status value submitted.';
+    } else if (!result.ok && result.reason === 'invalid_id') {
+      message = 'Invalid request ID.';
+    } else if (!result.ok) {
+      message = 'Request not found.';
+    }
+
     const status = req.query.status ? `&status=${encodeURIComponent(req.query.status)}` : '';
     return res.redirect(`/admin/requests?message=${encodeURIComponent(message)}${status}&requestId=${encodeURIComponent(req.params.id)}`);
   } catch (error) {

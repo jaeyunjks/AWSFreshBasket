@@ -243,12 +243,20 @@ async function getAllRequests(status = '') {
 }
 
 async function updateStatus(id, status) {
-  const nextStatus = statusOptions.includes(status) ? status : 'Pending';
+  if (!statusOptions.includes(status)) {
+    return { ok: false, reason: 'invalid_status' };
+  }
+
+  const numericId = Number(id);
+  if (!Number.isInteger(numericId) || numericId <= 0) {
+    return { ok: false, reason: 'invalid_id' };
+  }
+
   const result = await db.query(
     `UPDATE box_requests SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?`,
-    [nextStatus, id]
+    [status, numericId]
   );
-  return result.affectedRows > 0;
+  return result.affectedRows > 0 ? { ok: true } : { ok: false, reason: 'not_found' };
 }
 
 async function updateCustomerRequest(id, email, payload = {}) {

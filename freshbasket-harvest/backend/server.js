@@ -11,6 +11,11 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const sessionSecret = process.env.SESSION_SECRET;
+
+if (!sessionSecret || !String(sessionSecret).trim()) {
+  throw new Error('Missing required environment variable: SESSION_SECRET');
+}
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, '..', 'frontend', 'views'));
@@ -21,7 +26,7 @@ app.use(express.static(path.join(__dirname, '..', 'frontend', 'public')));
 app.use(
   session({
     name: 'freshbasket.sid',
-    secret: process.env.SESSION_SECRET || 'freshbasket-demo-secret',
+    secret: sessionSecret,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -51,12 +56,22 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
   console.error(err);
+  const isDbConfigError =
+    err.message?.includes('Missing required environment variable: DB_') ||
+    err.message?.includes('Invalid DB_PORT');
+  const isSessionConfigError = err.message?.includes('Missing required environment variable: SESSION_SECRET');
+  const isDbConnectionError = Boolean(err.code && String(err.code).startsWith('ER_'));
+
+  const friendlyMessage = (isDbConfigError || isSessionConfigError || isDbConnectionError)
+    ? 'Database configuration or connection issue detected. Please verify environment variables and database availability.'
+    : 'Something went wrong. Please try again later.';
+
   res.status(500).render('500', {
     pageTitle: 'Server Error',
-    message: 'Something went wrong. Please try again later.'
+    message: friendlyMessage
   });
 });
 
 app.listen(PORT, () => {
-  console.log(`FreshBasket Harvest running on http://localhost:${PORT}`);
+  console.log(`FreshBasket Harvest running on port ${PORT}`);
 });
