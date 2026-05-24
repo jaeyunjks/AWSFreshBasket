@@ -15,7 +15,7 @@ body{background:#F6EFE3;color:#1e1b14}.artisan-shadow{box-shadow:0 12px 40px rgb
 <body class="font-body overflow-x-hidden">
 <header class="bg-surface sticky top-0 z-50 border-b border-border-soft">
   <div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
-    <div class="flex items-center gap-8"><span class="font-display text-3xl text-primary tracking-tight">FreshBasket</span><nav class="hidden md:flex gap-6 items-center"><a class="text-primary border-b-2 border-primary pb-1 font-bold text-xs tracking-widest" href="/admin">Overview</a><a class="text-text-muted hover:text-primary transition-colors text-xs tracking-widest" href="/admin/requests">Requests</a></nav></div>
+    <div class="flex items-center gap-8"><a href="/admin" class="font-display text-3xl font-bold text-primary">FreshBasket Harvest</a><nav class="hidden md:flex gap-6 items-center"><a class="text-primary border-b-2 border-primary pb-1 font-bold text-xs tracking-widest" href="/admin">Overview</a><a class="text-text-muted hover:text-primary transition-colors text-xs tracking-widest" href="/admin/requests">Requests</a></nav></div>
     <div class="flex items-center gap-3"><% if (currentUser) { %><span class="hidden md:inline rounded-full border border-border-soft bg-surface px-3 py-1 text-[11px] text-text-muted"><%= currentUser.email %> · <%= currentUser.role %></span><form action="/logout" method="post"><button type="submit" class="rounded-full bg-primary px-3 py-1 text-[11px] text-white">Logout</button></form><% } %></div>
   </div>
 </header>

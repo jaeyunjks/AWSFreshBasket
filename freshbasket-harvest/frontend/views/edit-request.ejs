@@ -32,7 +32,19 @@
   <header class="w-full top-0 sticky z-50 bg-surface border-b border-border-soft shadow-sm">
     <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
       <a href="/" class="font-display text-3xl font-bold text-primary">FreshBasket Harvest</a>
-      <a href="/my-requests" class="rounded-full border border-border-soft bg-white px-4 py-2 text-xs">Back to My Requests</a>
+      <nav class="hidden md:flex items-center space-x-8">
+        <a class="text-primary font-bold border-b-2 border-primary transition-colors" href="/builder">Harvest Boxes</a>
+        <a class="text-text-muted hover:text-primary transition-colors" href="#">Produce</a>
+        <a class="text-text-muted hover:text-primary transition-colors" href="#">Growers</a>
+        <a class="text-text-muted hover:text-primary transition-colors" href="#">About</a>
+      </nav>
+      <div class="flex items-center space-x-3 text-primary">
+        <a href="/my-requests" class="rounded-full border border-border-soft bg-white px-3 py-1 text-xs">Back to My Requests</a>
+        <% if (currentUser) { %>
+          <span class="hidden md:inline rounded-full border border-border-soft bg-white px-3 py-1 text-xs"><%= currentUser.email %></span>
+          <form action="/logout" method="post"><button class="rounded-full bg-primary px-3 py-1 text-xs text-white" type="submit">Logout</button></form>
+        <% } %>
+      </div>
     </div>
   </header>
 

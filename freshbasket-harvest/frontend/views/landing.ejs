@@ -1,17 +1,35 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="en">
+
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title><%= pageTitle || 'FreshBasket Harvest | Artisanal Seasonal Produce' %></title>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>
+    <%= pageTitle || 'FreshBasket Harvest | Artisanal Seasonal Produce' %>
+  </title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
   <style>
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-    .botanical-divider { mask-image: url('https://www.transparenttextures.com/patterns/natural-paper.png'); opacity: 0.15; }
-    .tonal-shadow { box-shadow: 0 12px 40px rgba(82, 61, 39, 0.08); }
-    .soft-border { border: 1px solid #E2D3BC; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .botanical-divider {
+      mask-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+      opacity: 0.15;
+    }
+
+    .tonal-shadow {
+      box-shadow: 0 12px 40px rgba(82, 61, 39, 0.08);
+    }
+
+    .soft-border {
+      border: 1px solid #E2D3BC;
+    }
   </style>
   <script id="tailwind-config">
     tailwind.config = {
@@ -88,6 +106,7 @@
             "margin-mobile": "1rem"
           },
           fontFamily: {
+            "display": ["Playfair Display"],
             "display-lg": ["Playfair Display"],
             "headline-md": ["Playfair Display"],
             "headline-sm": ["Playfair Display"],
@@ -110,134 +129,327 @@
     };
   </script>
 </head>
+
 <body class="bg-[#F6EFE3] text-text-primary font-body-md overflow-x-hidden">
-<nav class="w-full sticky top-0 z-50 bg-surface/80 backdrop-blur-md">
-  <div class="flex justify-between items-center px-gutter py-6 max-w-container-max mx-auto">
-    <a class="font-display-lg text-headline-sm md:text-display-lg text-primary tracking-tight" href="/">FreshBasket Harvest</a>
-    <div class="hidden md:flex items-center space-x-8">
-      <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="/builder">Harvest Boxes</a>
-      <a class="text-text-muted hover:text-primary transition-colors font-body-md text-body-md" href="#">Produce</a>
-      <a class="text-text-muted hover:text-primary transition-colors font-body-md text-body-md" href="#">Growers</a>
-      <a class="text-text-muted hover:text-primary transition-colors font-body-md text-body-md" href="#">About</a>
+  <header class="w-full top-0 sticky z-50 bg-surface border-b border-border-soft shadow-sm">
+    <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+      <a href="/" class="font-display text-3xl font-bold text-primary">FreshBasket Harvest</a>
+      <nav class="hidden md:flex items-center space-x-8">
+        <a class="text-primary font-bold border-b-2 border-primary transition-colors" href="/builder">Harvest Boxes</a>
+        <a class="text-text-muted hover:text-primary transition-colors" href="#">Produce</a>
+        <a class="text-text-muted hover:text-primary transition-colors" href="#">Growers</a>
+        <a class="text-text-muted hover:text-primary transition-colors" href="#">About</a>
+      </nav>
+      <div class="flex items-center space-x-3 text-primary">
+        <% if (currentUser) { %>
+          <span class="hidden md:inline rounded-full border border-border-soft bg-white px-3 py-1 text-xs">
+            <%= currentUser.email %>
+          </span>
+          <form action="/logout" method="post">
+            <button class="rounded-full bg-primary px-3 py-1 text-xs text-white" type="submit">Logout</button>
+          </form>
+          <% } else { %>
+            <a href="/login" class="rounded-full bg-primary px-3 py-1 text-xs text-white">Login</a>
+            <% } %>
+      </div>
     </div>
-    <a href="/builder" class="bg-primary-container text-white px-8 py-3 rounded-[14px] font-bold hover:opacity-90 active:scale-95 transition-all duration-150 shadow-lg shadow-primary/20">Start Building</a>
-  </div>
-</nav>
+  </header>
 
-<header class="relative px-gutter pt-12 md:pt-24 pb-section-gap max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-  <div class="lg:col-span-6 z-10">
-    <span class="inline-block font-label-caps text-label-caps text-accent mb-4 tracking-[0.2em] uppercase">Artisanal &amp; Seasonal</span>
-    <h1 class="font-display-lg text-[42px] md:text-display-lg mb-6 text-text-primary leading-tight">Build your seasonal harvest box.</h1>
-    <p class="font-body-lg text-body-lg text-text-muted mb-10 max-w-xl">Curate a box of fresh local produce from trusted Sydney growers, selected for flavour, seasonality, and everyday cooking.</p>
-    <div class="flex flex-col sm:flex-row gap-4 mb-12">
-      <a href="/builder" class="bg-primary-container text-white px-10 py-4 rounded-[14px] font-bold text-body-md hover:scale-[1.02] transition-transform tonal-shadow text-center">Start Building</a>
-      <button class="bg-surface border border-border-soft text-primary px-10 py-4 rounded-[14px] font-bold text-body-md hover:bg-surface-container-low transition-colors" type="button">Explore Seasonal Picks</button>
+  <header
+    class="relative px-gutter pt-12 md:pt-24 pb-section-gap max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+    <div class="lg:col-span-6 z-10">
+      <span class="inline-block font-label-caps text-label-caps text-accent mb-4 tracking-[0.2em] uppercase">Artisanal
+        &amp; Seasonal</span>
+      <h1 class="font-display-lg text-[42px] md:text-display-lg mb-6 text-text-primary leading-tight">Build your
+        seasonal harvest box.</h1>
+      <p class="font-body-lg text-body-lg text-text-muted mb-10 max-w-xl">Curate a box of fresh local produce from
+        trusted Sydney growers, selected for flavour, seasonality, and everyday cooking.</p>
+      <div class="flex flex-col sm:flex-row gap-4 mb-12">
+        <a href="/builder"
+          class="bg-primary-container text-white px-10 py-4 rounded-[14px] font-bold text-body-md hover:scale-[1.02] transition-transform tonal-shadow text-center">Start
+          Building</a>
+        <a href="/my-requests"
+          class="bg-surface border border-border-soft text-primary px-10 py-4 rounded-[14px] font-bold text-body-md hover:bg-surface-container-low transition-colors text-center">View
+          Ordered Item</a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-border-soft">
+        <div class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-primary text-xl">location_on</span><span
+            class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Sydney Growers</span></div>
+        <div class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-primary text-xl">calendar_month</span><span
+            class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Seasonal</span></div>
+        <div class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-primary text-xl">package_2</span><span
+            class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Freshly Packed</span></div>
+        <div class="flex items-center gap-2"><span
+            class="material-symbols-outlined text-primary text-xl">inventory_2</span><span
+            class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Custom Box</span></div>
+      </div>
     </div>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-border-soft">
-      <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-xl">location_on</span><span class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Sydney Growers</span></div>
-      <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-xl">calendar_month</span><span class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Seasonal</span></div>
-      <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-xl">package_2</span><span class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Freshly Packed</span></div>
-      <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-xl">inventory_2</span><span class="text-[13px] font-bold uppercase tracking-wider text-text-muted">Custom Box</span></div>
+    <div class="lg:col-span-6 relative mt-12 lg:mt-0">
+      <div
+        class="aspect-[4/5] rounded-t-[100px] rounded-b-[20px] overflow-hidden tonal-shadow border-[12px] border-surface">
+        <img class="w-full h-full object-cover" alt="Produce basket"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyMn07VWgmlxYQm1IqISPA7uoTXXcJosPs09l_18Eu1UUc4naNEbKDpye4l4G3d1g2Tk29L65o2C_qrGuP30WderhptamVy5dCA0BIbVI8KpTydlvad67ZKdiXB0_gKRjodwf2Z4YJ-yHn_vWM7wvqO-wg1DCxsKqc1u63CV-FRbHC6_tEL8TwnZCVAHqYghkZncttl5eUX0QmoOJD14WHGXdbNV-Jhfrt2nrDLKJ4Op099GK1vQ1YkEEqY1cuGoDkNsbbf29WB4Ey" />
+      </div>
+      <div
+        class="absolute -bottom-6 -left-6 bg-accent/10 backdrop-blur-sm p-6 rounded-2xl border border-accent/20 hidden md:block">
+        <p class="font-headline-sm text-accent italic">"Selected for flavour, not just aesthetics."</p>
+      </div>
     </div>
-  </div>
-  <div class="lg:col-span-6 relative mt-12 lg:mt-0">
-    <div class="aspect-[4/5] rounded-t-[100px] rounded-b-[20px] overflow-hidden tonal-shadow border-[12px] border-surface">
-      <img class="w-full h-full object-cover" alt="Produce basket" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyMn07VWgmlxYQm1IqISPA7uoTXXcJosPs09l_18Eu1UUc4naNEbKDpye4l4G3d1g2Tk29L65o2C_qrGuP30WderhptamVy5dCA0BIbVI8KpTydlvad67ZKdiXB0_gKRjodwf2Z4YJ-yHn_vWM7wvqO-wg1DCxsKqc1u63CV-FRbHC6_tEL8TwnZCVAHqYghkZncttl5eUX0QmoOJD14WHGXdbNV-Jhfrt2nrDLKJ4Op099GK1vQ1YkEEqY1cuGoDkNsbbf29WB4Ey"/>
-    </div>
-    <div class="absolute -bottom-6 -left-6 bg-accent/10 backdrop-blur-sm p-6 rounded-2xl border border-accent/20 hidden md:block">
-      <p class="font-headline-sm text-accent italic">"Selected for flavour, not just aesthetics."</p>
-    </div>
-  </div>
-</header>
+  </header>
 
-<div class="w-full h-24 flex justify-center items-center overflow-hidden pointer-events-none">
-  <div class="w-full max-w-screen-xl border-t border-dashed border-border-soft relative">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#F6EFE3] px-8">
-      <span class="material-symbols-outlined text-border-soft text-4xl" style="font-variation-settings: 'FILL' 0">eco</span>
+  <div class="w-full h-24 flex justify-center items-center overflow-hidden pointer-events-none">
+    <div class="w-full max-w-screen-xl border-t border-dashed border-border-soft relative">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#F6EFE3] px-8">
+        <span class="material-symbols-outlined text-border-soft text-4xl"
+          style="font-variation-settings: 'FILL' 0">eco</span>
+      </div>
     </div>
   </div>
-</div>
 
-<section class="px-gutter py-section-gap max-w-container-max mx-auto">
-  <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-    <div class="max-w-xl">
-      <span class="font-label-caps text-label-caps text-accent tracking-widest uppercase">The Weekly Selection</span>
-      <h2 class="font-headline-md text-headline-md mt-2">Peak Season Harvest</h2>
+  <section class="px-gutter py-section-gap max-w-container-max mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+      <div class="max-w-xl">
+        <span class="font-label-caps text-label-caps text-accent tracking-widest uppercase">The Weekly Selection</span>
+        <h2 class="font-headline-md text-headline-md mt-2">Peak Season Harvest</h2>
+      </div>
+      <a class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all group underline underline-offset-8 decoration-accent"
+        href="#">View Full Catalog <span
+          class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span></a>
     </div>
-    <a class="text-primary font-bold flex items-center gap-2 hover:gap-4 transition-all group underline underline-offset-8 decoration-accent" href="#">View Full Catalog <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span></a>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-    <div class="group bg-surface rounded-[24px] overflow-hidden soft-border tonal-shadow transition-all duration-500 hover:-translate-y-2">
-      <div class="aspect-[4/3] overflow-hidden relative"><img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Vine Tomatoes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf7l6vlJyWd6sqAnRqqyBW8GFv3oCRghUEOczg5-3WTv9w_CazvHtDkI-Mos-NFCLwPgdhk2VJjBoc1H6XiTiIAU_LPE1XFueTBQTC-odomw6qRbypXZSz_BXhXYV2ftJzQ3sXxXNWufgcVt7rQI65kbd5GfufNy6PKTe9Sq9cAPPHTdsaTqWylu7fgYk5Xa9-xZkhmolZSY-eSc9WBzSQ9qasyH5B9Kxk_ic9gjboEK_q0TXGEF6BINFTe0p7C3bXvd0PeTITEC8p"/><div class="absolute top-4 left-4"><span class="bg-accent/90 text-white px-3 py-1 rounded-full font-label-caps text-[10px] tracking-widest">SEASONAL</span></div></div>
-      <div class="p-8"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-sm text-headline-sm">Vine Tomatoes</h3><span class="font-price-tag text-price-tag text-primary">$4.50<span class="text-sm font-normal text-text-muted">/kg</span></span></div><p class="text-text-muted text-sm mb-6">Sweet, sun-ripened tomatoes grown in the Hawkesbury region. Perfect for fresh salads.</p><a href="/builder" class="block w-full border border-border-soft py-3 rounded-xl font-bold text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 text-center">Add to Box</a></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <div
+        class="group bg-surface rounded-[24px] overflow-hidden soft-border tonal-shadow transition-all duration-500 hover:-translate-y-2">
+        <div class="aspect-[4/3] overflow-hidden relative"><img
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            alt="Vine Tomatoes"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf7l6vlJyWd6sqAnRqqyBW8GFv3oCRghUEOczg5-3WTv9w_CazvHtDkI-Mos-NFCLwPgdhk2VJjBoc1H6XiTiIAU_LPE1XFueTBQTC-odomw6qRbypXZSz_BXhXYV2ftJzQ3sXxXNWufgcVt7rQI65kbd5GfufNy6PKTe9Sq9cAPPHTdsaTqWylu7fgYk5Xa9-xZkhmolZSY-eSc9WBzSQ9qasyH5B9Kxk_ic9gjboEK_q0TXGEF6BINFTe0p7C3bXvd0PeTITEC8p" />
+          <div class="absolute top-4 left-4"><span
+              class="bg-accent/90 text-white px-3 py-1 rounded-full font-label-caps text-[10px] tracking-widest">SEASONAL</span>
+          </div>
+        </div>
+        <div class="p-8">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline-sm text-headline-sm">Vine Tomatoes</h3><span
+              class="font-price-tag text-price-tag text-primary">$4.50<span
+                class="text-sm font-normal text-text-muted">/kg</span></span>
+          </div>
+          <p class="text-text-muted text-sm mb-6">Sweet, sun-ripened tomatoes grown in the Hawkesbury region. Perfect
+            for fresh salads.</p><a href="/builder"
+            class="block w-full border border-border-soft py-3 rounded-xl font-bold text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 text-center">Add
+            to Box</a>
+        </div>
+      </div>
+      <div
+        class="group bg-surface rounded-[24px] overflow-hidden soft-border tonal-shadow transition-all duration-500 hover:-translate-y-2">
+        <div class="aspect-[4/3] overflow-hidden relative"><img
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            alt="Hass Avocados"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5b6Y_FGenaT7J6nN0qf6g0rnDsn01EMgP4DHNMp4_ocJnIV-d2Fao3oDbaw8pBrtgQP8zHY1lbn8W9JeMgvA0YwAyP4wNLUm-Q24fnAfpp-XHty0Mn3CBq6fhluc0M3VNW24r0xVE5UhNWndZPkbN1Yp4LPxOKlRUSXYXyj-O3OHmFGWKKEdH7djALUlxTJI27TTEs7jzpV63A8I-cRq0S8B_XfoushTOk5bU1h6Pn0uSB4lP2e44rQfJcrtnhU9UzM6kzmfSjdNj" />
+          <div class="absolute top-4 left-4"><span
+              class="bg-primary/90 text-white px-3 py-1 rounded-full font-label-caps text-[10px] tracking-widest">FRESH
+              TODAY</span></div>
+        </div>
+        <div class="p-8">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline-sm text-headline-sm">Hass Avocados</h3><span
+              class="font-price-tag text-price-tag text-primary">$2.80<span class="text-sm font-normal text-text-muted">
+                ea</span></span>
+          </div>
+          <p class="text-text-muted text-sm mb-6">Buttery, large-sized avocados from North Coast orchards. Arriving ripe
+            and ready to eat.</p><a href="/builder"
+            class="block w-full border border-border-soft py-3 rounded-xl font-bold text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 text-center">Add
+            to Box</a>
+        </div>
+      </div>
+      <div
+        class="group bg-surface rounded-[24px] overflow-hidden soft-border tonal-shadow transition-all duration-500 hover:-translate-y-2">
+        <div class="aspect-[4/3] overflow-hidden relative"><img
+            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            alt="Strawberries"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpepcv5pXkZiALAxrD88ebgM2qfKFpMy8r3gl5UPLU55szWR5zx7JCbNahzLLv6lIz6u8Ag1K_rr5EZ6PouEPF_lHYit6GQjbkAX9GKP4tTRW4BNzwSsdA70FV-a8mVtqo8JFWl3f-XLwbpaCGQfFU7lKh4RVNxV_fiUKo2SRZpc_P418pyGESbdzqyWWfkgs8I3qwCH4k3wi9zvw9mVrGsjXwXmyH8HbPqk3V_0KkRd-3p3ObuWgpUrfVRCl8leqNV1oSIctNH_2b" />
+          <div class="absolute top-4 left-4"><span
+              class="bg-accent/90 text-white px-3 py-1 rounded-full font-label-caps text-[10px] tracking-widest">LIMITED</span>
+          </div>
+        </div>
+        <div class="p-8">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline-sm text-headline-sm">Strawberries</h3><span
+              class="font-price-tag text-price-tag text-primary">$6.20<span
+                class="text-sm font-normal text-text-muted">/box</span></span>
+          </div>
+          <p class="text-text-muted text-sm mb-6">Fragrant, small-batch strawberries hand-picked at dawn. Intense
+            sweetness and flavour.</p><a href="/builder"
+            class="block w-full border border-border-soft py-3 rounded-xl font-bold text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 text-center">Add
+            to Box</a>
+        </div>
+      </div>
     </div>
-    <div class="group bg-surface rounded-[24px] overflow-hidden soft-border tonal-shadow transition-all duration-500 hover:-translate-y-2">
-      <div class="aspect-[4/3] overflow-hidden relative"><img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Hass Avocados" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5b6Y_FGenaT7J6nN0qf6g0rnDsn01EMgP4DHNMp4_ocJnIV-d2Fao3oDbaw8pBrtgQP8zHY1lbn8W9JeMgvA0YwAyP4wNLUm-Q24fnAfpp-XHty0Mn3CBq6fhluc0M3VNW24r0xVE5UhNWndZPkbN1Yp4LPxOKlRUSXYXyj-O3OHmFGWKKEdH7djALUlxTJI27TTEs7jzpV63A8I-cRq0S8B_XfoushTOk5bU1h6Pn0uSB4lP2e44rQfJcrtnhU9UzM6kzmfSjdNj"/><div class="absolute top-4 left-4"><span class="bg-primary/90 text-white px-3 py-1 rounded-full font-label-caps text-[10px] tracking-widest">FRESH TODAY</span></div></div>
-      <div class="p-8"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-sm text-headline-sm">Hass Avocados</h3><span class="font-price-tag text-price-tag text-primary">$2.80<span class="text-sm font-normal text-text-muted"> ea</span></span></div><p class="text-text-muted text-sm mb-6">Buttery, large-sized avocados from North Coast orchards. Arriving ripe and ready to eat.</p><a href="/builder" class="block w-full border border-border-soft py-3 rounded-xl font-bold text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 text-center">Add to Box</a></div>
-    </div>
-    <div class="group bg-surface rounded-[24px] overflow-hidden soft-border tonal-shadow transition-all duration-500 hover:-translate-y-2">
-      <div class="aspect-[4/3] overflow-hidden relative"><img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Strawberries" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpepcv5pXkZiALAxrD88ebgM2qfKFpMy8r3gl5UPLU55szWR5zx7JCbNahzLLv6lIz6u8Ag1K_rr5EZ6PouEPF_lHYit6GQjbkAX9GKP4tTRW4BNzwSsdA70FV-a8mVtqo8JFWl3f-XLwbpaCGQfFU7lKh4RVNxV_fiUKo2SRZpc_P418pyGESbdzqyWWfkgs8I3qwCH4k3wi9zvw9mVrGsjXwXmyH8HbPqk3V_0KkRd-3p3ObuWgpUrfVRCl8leqNV1oSIctNH_2b"/><div class="absolute top-4 left-4"><span class="bg-accent/90 text-white px-3 py-1 rounded-full font-label-caps text-[10px] tracking-widest">LIMITED</span></div></div>
-      <div class="p-8"><div class="flex justify-between items-start mb-2"><h3 class="font-headline-sm text-headline-sm">Strawberries</h3><span class="font-price-tag text-price-tag text-primary">$6.20<span class="text-sm font-normal text-text-muted">/box</span></span></div><p class="text-text-muted text-sm mb-6">Fragrant, small-batch strawberries hand-picked at dawn. Intense sweetness and flavour.</p><a href="/builder" class="block w-full border border-border-soft py-3 rounded-xl font-bold text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 text-center">Add to Box</a></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="bg-surface-container py-section-gap px-gutter relative overflow-hidden">
-  <div class="absolute top-0 right-0 w-96 h-96 opacity-10 pointer-events-none translate-x-1/2 -translate-y-1/2"><span class="material-symbols-outlined text-[400px]">filter_vintage</span></div>
-  <div class="max-w-container-max mx-auto relative z-10">
-    <div class="text-center mb-16"><span class="font-label-caps text-label-caps text-accent tracking-widest uppercase">The Process</span><h2 class="font-headline-md text-headline-md mt-2">How your box is crafted</h2></div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-      <div class="relative flex flex-col items-center text-center px-6"><div class="w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center font-display-lg text-2xl mb-8 tonal-shadow">1</div><h3 class="font-headline-sm mb-4">Choose your box size</h3><p class="text-text-muted leading-relaxed">Select from Small, Medium, or Large based on your household size and cooking frequency.</p><div class="mt-8"><span class="material-symbols-outlined text-border-soft text-5xl">inventory_2</span></div><div class="hidden md:block absolute top-8 left-[calc(50%+3rem)] w-full border-t border-dashed border-border-soft"></div></div>
-      <div class="relative flex flex-col items-center text-center px-6"><div class="w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center font-display-lg text-2xl mb-8 tonal-shadow">2</div><h3 class="font-headline-sm mb-4">Select your produce</h3><p class="text-text-muted leading-relaxed">Browse our seasonal catalogue and hand-pick the fruits and vegetables you love most.</p><div class="mt-8"><span class="material-symbols-outlined text-border-soft text-5xl">shopping_basket</span></div><div class="hidden md:block absolute top-8 left-[calc(50%+3rem)] w-full border-t border-dashed border-border-soft"></div></div>
-      <div class="relative flex flex-col items-center text-center px-6"><div class="w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center font-display-lg text-2xl mb-8 tonal-shadow">3</div><h3 class="font-headline-sm mb-4">Submit your request</h3><p class="text-text-muted leading-relaxed">Finalise your curated selection. We pack it fresh and deliver it directly to your doorstep.</p><div class="mt-8"><span class="material-symbols-outlined text-border-soft text-5xl">local_shipping</span></div></div>
+  <section class="bg-surface-container py-section-gap px-gutter relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 opacity-10 pointer-events-none translate-x-1/2 -translate-y-1/2"><span
+        class="material-symbols-outlined text-[400px]">filter_vintage</span></div>
+    <div class="max-w-container-max mx-auto relative z-10">
+      <div class="text-center mb-16"><span
+          class="font-label-caps text-label-caps text-accent tracking-widest uppercase">The Process</span>
+        <h2 class="font-headline-md text-headline-md mt-2">How your box is crafted</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div class="relative flex flex-col items-center text-center px-6">
+          <div
+            class="w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center font-display-lg text-2xl mb-8 tonal-shadow">
+            1</div>
+          <h3 class="font-headline-sm mb-4">Choose your box size</h3>
+          <p class="text-text-muted leading-relaxed">Select from Small, Medium, or Large based on your household size
+            and cooking frequency.</p>
+          <div class="mt-8"><span class="material-symbols-outlined text-border-soft text-5xl">inventory_2</span></div>
+          <div
+            class="hidden md:block absolute top-8 left-[calc(50%+3rem)] w-full border-t border-dashed border-border-soft">
+          </div>
+        </div>
+        <div class="relative flex flex-col items-center text-center px-6">
+          <div
+            class="w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center font-display-lg text-2xl mb-8 tonal-shadow">
+            2</div>
+          <h3 class="font-headline-sm mb-4">Select your produce</h3>
+          <p class="text-text-muted leading-relaxed">Browse our seasonal catalogue and hand-pick the fruits and
+            vegetables you love most.</p>
+          <div class="mt-8"><span class="material-symbols-outlined text-border-soft text-5xl">shopping_basket</span>
+          </div>
+          <div
+            class="hidden md:block absolute top-8 left-[calc(50%+3rem)] w-full border-t border-dashed border-border-soft">
+          </div>
+        </div>
+        <div class="relative flex flex-col items-center text-center px-6">
+          <div
+            class="w-16 h-16 rounded-full bg-primary-container text-white flex items-center justify-center font-display-lg text-2xl mb-8 tonal-shadow">
+            3</div>
+          <h3 class="font-headline-sm mb-4">Submit your request</h3>
+          <p class="text-text-muted leading-relaxed">Finalise your curated selection. We pack it fresh and deliver it
+            directly to your doorstep.</p>
+          <div class="mt-8"><span class="material-symbols-outlined text-border-soft text-5xl">local_shipping</span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="px-gutter py-section-gap max-w-container-max mx-auto">
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-    <div class="p-10 rounded-[32px] bg-white soft-border tonal-shadow flex flex-col justify-between hover:bg-[#FAF6F0] transition-colors duration-300"><div><span class="material-symbols-outlined text-primary text-4xl mb-6" style="font-variation-settings: 'FILL' 1">potted_plant</span><h4 class="font-headline-sm mb-4">From local growers</h4><p class="text-text-muted">We maintain direct relationships with farmers in the Sydney basin, ensuring they get a fair price and you get the freshest harvest.</p></div></div>
-    <div class="p-10 rounded-[32px] bg-white soft-border tonal-shadow flex flex-col justify-between hover:bg-[#FAF6F0] transition-colors duration-300"><div><span class="material-symbols-outlined text-primary text-4xl mb-6" style="font-variation-settings: 'FILL' 1">temp_preferences_custom</span><h4 class="font-headline-sm mb-4">Packed fresh</h4><p class="text-text-muted">Your box is packed to order in a climate-controlled environment, minimizing handling and maximizing shelf life in your kitchen.</p></div></div>
-    <div class="p-10 rounded-[32px] bg-white soft-border tonal-shadow flex flex-col justify-between hover:bg-[#FAF6F0] transition-colors duration-300"><div><span class="material-symbols-outlined text-primary text-4xl mb-6" style="font-variation-settings: 'FILL' 1">skillet</span><h4 class="font-headline-sm mb-4">Designed around your kitchen</h4><p class="text-text-muted">No more wasted produce. Our flexible boxes allow you to pick exactly what you need for your weekly meal planning.</p></div></div>
-  </div>
-</section>
-
-<section class="px-gutter pb-section-gap max-w-container-max mx-auto">
-  <div class="bg-primary rounded-[40px] p-12 md:p-24 text-center relative overflow-hidden">
-    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
-    <div class="relative z-10 max-w-2xl mx-auto">
-      <h2 class="font-display-lg text-white mb-6">Ready to taste the season?</h2>
-      <p class="text-on-primary-container text-lg mb-10">Join our community of food lovers and start building your custom harvest box today.</p>
-      <a href="/builder" class="inline-block bg-[#FFF8EC] text-primary px-12 py-5 rounded-[18px] font-bold text-lg hover:scale-105 transition-transform tonal-shadow">Get Started Now</a>
+  <section class="px-gutter py-section-gap max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div
+        class="p-10 rounded-[32px] bg-white soft-border tonal-shadow flex flex-col justify-between hover:bg-[#FAF6F0] transition-colors duration-300">
+        <div><span class="material-symbols-outlined text-primary text-4xl mb-6"
+            style="font-variation-settings: 'FILL' 1">potted_plant</span>
+          <h4 class="font-headline-sm mb-4">From local growers</h4>
+          <p class="text-text-muted">We maintain direct relationships with farmers in the Sydney basin, ensuring they
+            get a fair price and you get the freshest harvest.</p>
+        </div>
+      </div>
+      <div
+        class="p-10 rounded-[32px] bg-white soft-border tonal-shadow flex flex-col justify-between hover:bg-[#FAF6F0] transition-colors duration-300">
+        <div><span class="material-symbols-outlined text-primary text-4xl mb-6"
+            style="font-variation-settings: 'FILL' 1">temp_preferences_custom</span>
+          <h4 class="font-headline-sm mb-4">Packed fresh</h4>
+          <p class="text-text-muted">Your box is packed to order in a climate-controlled environment, minimizing
+            handling and maximizing shelf life in your kitchen.</p>
+        </div>
+      </div>
+      <div
+        class="p-10 rounded-[32px] bg-white soft-border tonal-shadow flex flex-col justify-between hover:bg-[#FAF6F0] transition-colors duration-300">
+        <div><span class="material-symbols-outlined text-primary text-4xl mb-6"
+            style="font-variation-settings: 'FILL' 1">skillet</span>
+          <h4 class="font-headline-sm mb-4">Designed around your kitchen</h4>
+          <p class="text-text-muted">No more wasted produce. Our flexible boxes allow you to pick exactly what you need
+            for your weekly meal planning.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer class="w-full pt-section-gap pb-stack-lg bg-surface-container-high dark:bg-inverse-surface border-t border-border-soft">
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-gutter max-w-container-max mx-auto">
-    <div class="flex flex-col gap-6"><h3 class="font-headline-sm text-headline-sm text-primary">FreshBasket Harvest</h3><p class="text-text-muted text-body-md font-body-md">Cultivating artisanal excellence in every box. Direct from grower to your doorstep.</p></div>
-    <div class="flex flex-col gap-4"><h4 class="font-bold text-text-primary uppercase tracking-widest text-xs">Explore</h4><ul class="flex flex-col gap-2"><li><a class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all" href="#">Sustainability</a></li><li><a class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all" href="#">Wholesale</a></li><li><a class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all" href="#">Our Story</a></li></ul></div>
-    <div class="flex flex-col gap-4"><h4 class="font-bold text-text-primary uppercase tracking-widest text-xs">Help</h4><ul class="flex flex-col gap-2"><li><a class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all" href="#">Contact</a></li><li><a class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all" href="#">Shipping</a></li><li><a class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all" href="#">Terms</a></li></ul></div>
-    <div class="flex flex-col gap-6"><h4 class="font-bold text-text-primary uppercase tracking-widest text-xs">Follow Us</h4><div class="flex gap-4"><a class="w-10 h-10 rounded-full border border-border-soft flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-sm">camera</span></a><a class="w-10 h-10 rounded-full border border-border-soft flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" href="#"><span class="material-symbols-outlined text-sm">social_leaderboard</span></a></div><p class="text-text-muted text-xs mt-4">© 2024 FreshBasket Harvest. Cultivating artisanal excellence.</p></div>
-  </div>
-</footer>
+  <section class="px-gutter pb-section-gap max-w-container-max mx-auto">
+    <div class="bg-primary rounded-[40px] p-12 md:p-24 text-center relative overflow-hidden">
+      <div
+        class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent">
+      </div>
+      <div class="relative z-10 max-w-2xl mx-auto">
+        <h2 class="font-display-lg text-white mb-6">Ready to taste the season?</h2>
+        <p class="text-on-primary-container text-lg mb-10">Join our community of food lovers and start building your
+          custom harvest box today.</p>
+        <a href="/builder"
+          class="inline-block bg-[#FFF8EC] text-primary px-12 py-5 rounded-[18px] font-bold text-lg hover:scale-105 transition-transform tonal-shadow">Get
+          Started Now</a>
+      </div>
+    </div>
+  </section>
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('opacity-100', 'translate-y-0');
-          entry.target.classList.remove('opacity-0', 'translate-y-10');
-        }
+  <footer
+    class="w-full pt-section-gap pb-stack-lg bg-surface-container-high dark:bg-inverse-surface border-t border-border-soft">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-gutter max-w-container-max mx-auto">
+      <div class="flex flex-col gap-6">
+        <h3 class="font-headline-sm text-headline-sm text-primary">FreshBasket Harvest</h3>
+        <p class="text-text-muted text-body-md font-body-md">Cultivating artisanal excellence in every box. Direct from
+          grower to your doorstep.</p>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-bold text-text-primary uppercase tracking-widest text-xs">Explore</h4>
+        <ul class="flex flex-col gap-2">
+          <li><a
+              class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all"
+              href="#">Sustainability</a></li>
+          <li><a
+              class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all"
+              href="#">Wholesale</a></li>
+          <li><a
+              class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all"
+              href="#">Our Story</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-4">
+        <h4 class="font-bold text-text-primary uppercase tracking-widest text-xs">Help</h4>
+        <ul class="flex flex-col gap-2">
+          <li><a
+              class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all"
+              href="#">Contact</a></li>
+          <li><a
+              class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all"
+              href="#">Shipping</a></li>
+          <li><a
+              class="text-text-muted hover:text-primary hover:underline decoration-accent underline-offset-4 transition-all"
+              href="#">Terms</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-6">
+        <h4 class="font-bold text-text-primary uppercase tracking-widest text-xs">Follow Us</h4>
+        <div class="flex gap-4"><a
+            class="w-10 h-10 rounded-full border border-border-soft flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+            href="#"><span class="material-symbols-outlined text-sm">camera</span></a><a
+            class="w-10 h-10 rounded-full border border-border-soft flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all"
+            href="#"><span class="material-symbols-outlined text-sm">social_leaderboard</span></a></div>
+        <p class="text-text-muted text-xs mt-4">© 2026 FreshBasket Harvest. Cultivating artisanal excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            entry.target.classList.remove('opacity-0', 'translate-y-10');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('section, header').forEach((el) => {
+        el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+        observer.observe(el);
       });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('section, header').forEach((el) => {
-      el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
-      observer.observe(el);
     });
-  });
-</script>
+  </script>
 </body>
+
 </html>
