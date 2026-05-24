@@ -25,6 +25,11 @@ function getLoginPage(req, res) {
 
 async function getBuilderPage(req, res, next) {
   let produceItems = [];
+  const querySelectedProduceIds = requestModel.parseProduceIds(req.query.selectedProduceIds);
+  const sessionSelectedProduceIds = requestModel.parseProduceIds(req.session?.reviewDraft?.selectedProduceIds || []);
+  const selectedProduceIds = querySelectedProduceIds.length ? querySelectedProduceIds : sessionSelectedProduceIds;
+  const selectedBoxSize = req.query.boxSize || req.session?.reviewDraft?.boxSize || 'Medium';
+  let estimatedTotal = 0;
 
   try {
     produceItems = await produceModel.getAllProduceItems();
@@ -32,13 +37,22 @@ async function getBuilderPage(req, res, next) {
     console.error('Failed to load produce items for builder page:', error);
   }
 
+  if (selectedProduceIds.length) {
+    try {
+      const reviewData = await requestModel.getReviewDetails(selectedBoxSize, selectedProduceIds);
+      estimatedTotal = reviewData.estimatedTotal;
+    } catch (error) {
+      console.error('Failed to preload builder estimated total:', error);
+    }
+  }
+
   return res.render('builder', {
     pageTitle: 'Harvest Box Builder',
     produceItems,
     errorMessage: req.query.error ? decodeURIComponent(req.query.error) : null,
-    selectedItems: [],
-    selectedBoxSize: req.query.boxSize || 'Medium',
-    estimatedTotal: 0
+    selectedItems: selectedProduceIds,
+    selectedBoxSize,
+    estimatedTotal
   });
 }
 

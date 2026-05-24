@@ -97,7 +97,7 @@
           <div class="flex justify-between pt-3 border-t border-dashed border-border-soft"><span class="font-display text-2xl">Total</span><span class="font-display text-2xl text-primary">$<%= reviewData.estimatedTotal.toFixed(2) %></span></div>
         </div>
 
-        <a href="/builder" class="inline-block w-full py-3 rounded-xl border border-border-soft text-primary font-bold hover:bg-surface-container text-center">Edit Box</a>
+        <a href="/builder?boxSize=<%= encodeURIComponent(reviewData.boxSize) %>&selectedProduceIds=<%= encodeURIComponent(reviewData.selectedItems.map(function(i){ return i.produceItemId; }).join(',')) %>" class="inline-block w-full py-3 rounded-xl border border-border-soft text-primary font-bold hover:bg-surface-container text-center">Edit Box</a>
       </div>
     </section>
 

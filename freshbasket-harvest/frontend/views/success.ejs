@@ -1,36 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title><%= pageTitle || 'Request Submitted' %></title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title><%= pageTitle || 'Request Received | FreshBasket Harvest' %></title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:'#284726',secondary:'#785838',surface:'#FFF8EC',accent:'#C9A66B','border-soft':'#E2D3BC','text-muted':'#746A5E','text-primary':'#2B2118','surface-container-low':'#faf3e7','primary-container':'#3f5f3b','on-primary':'#fff'},fontFamily:{display:['Playfair Display'],body:['Manrope']}}}};
+</script>
+<style>
+body{background:#F6EFE3;-webkit-font-smoothing:antialiased}.botanical-divider{height:1px;background:linear-gradient(90deg,transparent,#E2D3BC 50%,transparent)}
+</style>
 </head>
-<body class="bg-[#F6EFE3] p-6 text-[#2B2118]">
-  <main class="mx-auto max-w-2xl rounded-2xl border bg-white p-8">
-    <h1 class="text-3xl font-bold text-[#284726]">Request Submitted</h1>
-    <p class="mt-2 text-gray-600">Your request was saved to MySQL.</p>
+<body class="min-h-screen flex flex-col font-body text-text-primary">
+<header class="w-full sticky top-0 bg-surface border-b border-border-soft z-50">
+  <div class="flex justify-between items-center px-8 max-w-7xl mx-auto h-20">
+    <a href="/" class="font-display text-4xl italic text-primary">FreshBasket Harvest</a>
+    <div class="flex items-center gap-3">
+      <a href="/builder" class="hidden lg:inline-block bg-primary-container text-on-primary text-xs px-6 py-2 rounded-full">Build Your Box</a>
+      <% if (currentUser) { %><span class="hidden md:inline rounded-full border border-border-soft bg-white px-3 py-1 text-xs"><%= currentUser.email %></span><% } %>
+    </div>
+  </div>
+</header>
 
-    <div class="mt-5 space-y-2 rounded-xl border p-4 text-sm">
-      <p><strong>Request ID:</strong> #<%= submittedRequest.id %></p>
-      <p><strong>Box Size:</strong> <%= submittedRequest.boxSize %></p>
-      <p><strong>Estimated Total:</strong> $<%= Number(submittedRequest.estimatedTotal).toFixed(2) %></p>
-      <p><strong>Suburb:</strong> <%= submittedRequest.suburb %></p>
-      <p><strong>Status:</strong> <%= submittedRequest.status %></p>
-      <div>
-        <p><strong>Selected Items:</strong></p>
-        <ul class="ml-4 list-disc">
-          <% submittedRequest.selectedItems.forEach(function(item) { %>
-            <li><%= item.name %></li>
-          <% }) %>
-        </ul>
+<main class="flex-grow flex items-center justify-center py-14 px-4">
+  <div class="max-w-2xl w-full">
+    <div class="success-card bg-surface border border-border-soft rounded-[28px] p-8 md:p-12 text-center relative overflow-hidden">
+      <div class="absolute -top-6 -right-6 opacity-10 pointer-events-none"><span class="material-symbols-outlined text-[120px] text-primary">eco</span></div>
+      <div class="absolute -bottom-6 -left-6 opacity-10 pointer-events-none rotate-180"><span class="material-symbols-outlined text-[120px] text-primary">eco</span></div>
+
+      <div class="flex justify-center mb-8">
+        <div class="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center relative">
+          <div class="absolute inset-0 rounded-full border-2 border-accent opacity-20 scale-110"></div>
+          <span class="material-symbols-outlined text-white text-5xl">check</span>
+        </div>
       </div>
-    </div>
 
-    <div class="mt-6 flex gap-3">
-      <a href="/my-requests" class="rounded-lg bg-[#284726] px-4 py-2 text-white">My Requests</a>
-      <a href="/builder" class="rounded-lg border px-4 py-2">Build Another</a>
+      <div class="space-y-4 mb-10">
+        <span class="text-xs text-accent tracking-[0.2em]">REQUEST RECEIVED</span>
+        <h1 class="font-display text-4xl text-text-primary px-4">Your harvest box request has been submitted.</h1>
+        <p class="text-text-muted max-w-md mx-auto">FreshBasket will review your seasonal selection and update your request once your box is confirmed.</p>
+      </div>
+
+      <div class="botanical-divider my-10"></div>
+
+      <div class="bg-surface-container-low border border-border-soft rounded-2xl p-6 md:p-8 text-left space-y-6">
+        <div class="flex justify-between items-start gap-3">
+          <div>
+            <h3 class="text-xs text-text-muted mb-1">REQUEST ID</h3>
+            <p class="font-display text-2xl text-text-primary">#<%= submittedRequest.id %></p>
+          </div>
+          <div class="bg-[#FDF2E9] px-4 py-1.5 rounded-full border border-[#FADCC1]"><span class="text-[10px] uppercase tracking-wider font-bold text-[#7A5A3A]"><%= submittedRequest.status %></span></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+          <div><h4 class="text-[10px] text-text-muted mb-1">BOX</h4><p class="font-bold"><%= submittedRequest.boxSize %></p></div>
+          <div><h4 class="text-[10px] text-text-muted mb-1">EST. TOTAL</h4><p class="font-display text-xl text-primary">$<%= Number(submittedRequest.estimatedTotal).toFixed(2) %></p></div>
+          <div class="col-span-2 md:col-span-1"><h4 class="text-[10px] text-text-muted mb-1">DELIVERY</h4><p class="font-bold"><%= submittedRequest.suburb %></p></div>
+        </div>
+        <div>
+          <h4 class="text-[10px] text-text-muted mb-2">SELECTED ITEMS</h4>
+          <div class="flex flex-wrap gap-2">
+            <% submittedRequest.selectedItems.forEach(function(item){ %><span class="rounded-full border border-border-soft bg-white px-3 py-1 text-xs"><%= item.name %></span><% }) %>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col md:flex-row items-center justify-center gap-4">
+        <a href="/my-requests" class="w-full md:w-auto bg-primary-container text-white text-xs px-10 py-4 rounded-[14px] hover:opacity-90 transition-all">View My Requests</a>
+        <a href="/" class="w-full md:w-auto bg-surface border border-border-soft text-primary text-xs px-10 py-4 rounded-[14px] hover:bg-surface-container-low transition-colors">Back to Home</a>
+      </div>
+      <div class="mt-8"><a class="text-[11px] text-text-muted hover:text-primary underline" href="/builder">Build Another Box</a></div>
     </div>
-  </main>
-</body>
-</html>
+  </div>
+</main>
+
+<footer class="w-full py-10 bg-surface-container-low border-t border-border-soft">
+  <div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto gap-3">
+    <div class="font-display text-2xl text-secondary">FreshBasket Harvest</div>
+    <div class="text-sm text-secondary opacity-70">© 2024 FreshBasket Harvest. Cultivating the Art of Slow Living.</div>
+  </div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const c=document.querySelector('.success-card');if(!c)return;c.style.opacity='0';c.style.transform='translateY(20px)';setTimeout(()=>{c.style.transition='all .8s cubic-bezier(0.16,1,0.3,1)';c.style.opacity='1';c.style.transform='translateY(0)';},100);});
+</script>
+</body></html>

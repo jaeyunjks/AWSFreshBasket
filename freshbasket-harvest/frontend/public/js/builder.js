@@ -11,6 +11,7 @@ const selectedItemsInput = document.getElementById('selectedItemsInput');
 const boxSizeInput = document.getElementById('boxSizeInput');
 const estimatedTotalInput = document.getElementById('estimatedTotalInput');
 const builderForm = document.getElementById('builderForm');
+const addItemButtons = document.querySelectorAll('.add-item');
 
 function formatCurrency(value) {
   return `$${Number(value || 0).toFixed(2)}`;
@@ -72,12 +73,63 @@ function renderSelectedItems() {
       selectedMap.delete(Number(btn.dataset.id));
       syncHiddenInput();
       renderSelectedItems();
+      syncProduceButtonStates();
       recalcTotals();
     });
   });
 }
 
-document.querySelectorAll('.add-item').forEach((button) => {
+function syncProduceButtonStates() {
+  addItemButtons.forEach((button) => {
+    const id = Number(button.dataset.id);
+    const selected = selectedMap.has(id);
+    button.dataset.selected = selected ? '1' : '0';
+    button.classList.toggle('bg-primary/90', selected);
+    button.classList.toggle('text-white', selected);
+    button.classList.toggle('bg-primary', !selected);
+    button.classList.toggle('text-surface', !selected);
+    button.classList.toggle('hover:opacity-95', !selected);
+    button.innerHTML = `<span class="material-symbols-outlined text-sm">add</span> ${selected ? 'Selected' : 'Add to Box'}`;
+  });
+}
+
+function hydrateSelectedItemsFromHiddenInput() {
+  const ids = String(selectedProduceIdsInput?.value || '')
+    .split(',')
+    .map((value) => Number(value.trim()))
+    .filter((value) => Number.isInteger(value) && value > 0);
+
+  if (!ids.length) {
+    return;
+  }
+
+  const buttonById = new Map();
+  addItemButtons.forEach((button) => {
+    buttonById.set(Number(button.dataset.id), button);
+  });
+
+  ids.forEach((id) => {
+    const button = buttonById.get(id);
+    if (!button) return;
+    selectedMap.set(id, {
+      name: button.dataset.name,
+      price: Number(button.dataset.price || 0),
+      image: button.dataset.image
+    });
+    button.dataset.selected = '1';
+  });
+}
+
+addItemButtons.forEach((button) => {
+  if (button.dataset.selected === '1') {
+    const id = Number(button.dataset.id);
+    selectedMap.set(id, {
+      name: button.dataset.name,
+      price: Number(button.dataset.price || 0),
+      image: button.dataset.image
+    });
+  }
+
   button.addEventListener('click', () => {
     const id = Number(button.dataset.id);
     if (selectedMap.has(id)) {
@@ -92,6 +144,7 @@ document.querySelectorAll('.add-item').forEach((button) => {
 
     syncHiddenInput();
     renderSelectedItems();
+    syncProduceButtonStates();
     recalcTotals();
   });
 });
@@ -124,5 +177,8 @@ if (builderForm) {
   });
 }
 
-recalcTotals();
+hydrateSelectedItemsFromHiddenInput();
 renderSelectedItems();
+syncProduceButtonStates();
+recalcTotals();
+syncHiddenInput();

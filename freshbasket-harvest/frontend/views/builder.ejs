@@ -83,7 +83,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <% produceItems.forEach(function(item) { %>
-            <div class="bg-surface custom-shadow rounded-xl p-4 group border border-transparent hover:border-accent transition-all duration-300">
+            <div class="bg-surface custom-shadow rounded-xl p-4 group border border-transparent hover:border-accent transition-all duration-300 h-full flex flex-col">
               <div class="relative overflow-hidden rounded-lg mb-4 aspect-square">
                 <img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="<%= item.imageUrl %>" alt="<%= item.name %>"/>
                 <% if (item.badge) { %><div class="absolute top-3 left-3 bg-accent text-white px-3 py-1 rounded-full text-[10px] uppercase"><%= item.badge %></div><% } %>
@@ -92,9 +92,10 @@
                 <h3 class="font-display text-2xl text-primary"><%= item.name %></h3>
                 <span class="font-display text-xl text-secondary">$<%= Number(item.price).toFixed(2) %><span class="text-sm font-normal text-text-muted">/<%= item.unitLabel %></span></span>
               </div>
-              <p class="text-text-muted text-sm mb-4"><%= item.description %></p>
-              <button type="button" class="add-item w-full py-3 bg-primary text-surface rounded-xl font-bold hover:opacity-95 transition-colors flex items-center justify-center gap-2" data-id="<%= item.id %>" data-name="<%= item.name %>" data-price="<%= item.price %>" data-image="<%= item.imageUrl %>">
-                <span class="material-symbols-outlined text-sm">add</span> Add to Box
+              <p class="text-text-muted text-sm mb-4 min-h-[44px]"><%= item.description %></p>
+              <% const preselected = (selectedItems || []).map(function(id){ return String(id); }).includes(String(item.id)); %>
+              <button type="button" class="add-item mt-auto w-full h-11 rounded-xl font-bold transition-colors flex items-center justify-center gap-2 <%= preselected ? 'bg-primary/90 text-white' : 'bg-primary text-surface hover:opacity-95' %>" data-selected="<%= preselected ? '1' : '0' %>" data-id="<%= item.id %>" data-name="<%= item.name %>" data-price="<%= item.price %>" data-image="<%= item.imageUrl %>">
+                <span class="material-symbols-outlined text-sm">add</span> <%= preselected ? 'Selected' : 'Add to Box' %>
               </button>
             </div>
           <% }) %>
@@ -135,8 +136,8 @@
     </aside>
 
     <input type="hidden" name="boxSize" id="boxSizeInput" value="<%= selectedBoxSize || 'Medium' %>"/>
-    <input type="hidden" name="selectedProduceIds" id="selectedProduceIds"/>
-    <input type="hidden" id="selectedItemsInput" value=""/>
+    <input type="hidden" name="selectedProduceIds" id="selectedProduceIds" value="<%= (selectedItems || []).join(',') %>"/>
+    <input type="hidden" id="selectedItemsInput" value="<%= (selectedItems || []).join(',') %>"/>
     <input type="hidden" id="estimatedTotalInput" value="<%= Number(estimatedTotal || 0).toFixed(2) %>"/>
   </form>
 </main>
