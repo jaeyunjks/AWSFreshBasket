@@ -1,5 +1,12 @@
+function hasValidRole(user) {
+  return user && (user.role === 'admin' || user.role === 'customer');
+}
+
 function requireLogin(req, res, next) {
-  if (!req.session?.user) {
+  if (!req.session?.user || !hasValidRole(req.session.user)) {
+    if (req.session) {
+      req.session.user = null;
+    }
     return res.redirect('/login');
   }
 
@@ -7,7 +14,10 @@ function requireLogin(req, res, next) {
 }
 
 function requireAdmin(req, res, next) {
-  if (!req.session?.user) {
+  if (!req.session?.user || !hasValidRole(req.session.user)) {
+    if (req.session) {
+      req.session.user = null;
+    }
     return res.redirect('/login');
   }
 
@@ -19,7 +29,10 @@ function requireAdmin(req, res, next) {
 }
 
 function requireCustomer(req, res, next) {
-  if (!req.session?.user) {
+  if (!req.session?.user || !hasValidRole(req.session.user)) {
+    if (req.session) {
+      req.session.user = null;
+    }
     return res.redirect('/login');
   }
 

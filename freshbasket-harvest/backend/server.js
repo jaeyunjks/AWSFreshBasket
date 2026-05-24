@@ -39,8 +39,8 @@ app.use((req, res, next) => {
 });
 
 app.use('/', authRoutes);
-app.use('/', customerRoutes);
 app.use('/admin', adminRoutes);
+app.use('/', customerRoutes);
 
 app.use((req, res) => {
   res.status(404).render('404', {

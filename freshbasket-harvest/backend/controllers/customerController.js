@@ -9,8 +9,15 @@ function getLandingPage(req, res) {
 
 function getLoginPage(req, res) {
   if (req.session?.user) {
-    const redirectPath = req.session.user.role === 'admin' ? '/admin' : '/';
-    return res.redirect(redirectPath);
+    if (req.session.user.role === 'admin') {
+      return res.redirect('/admin');
+    }
+
+    if (req.session.user.role === 'customer') {
+      return res.redirect('/');
+    }
+
+    req.session.user = null;
   }
 
   const errorMessage = req.query.error ? decodeURIComponent(req.query.error) : '';

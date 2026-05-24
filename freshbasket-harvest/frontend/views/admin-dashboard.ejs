@@ -1,53 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title><%= pageTitle || 'Admin Dashboard' %></title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title><%= pageTitle || 'Harvest Operations Atelier | FreshBasket Harvest' %></title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config={theme:{extend:{colors:{primary:'#284726',secondary:'#785838',accent:'#C9A66B',surface:'#FFF8EC','border-soft':'#E2D3BC','text-muted':'#746A5E','surface-container-low':'#faf3e7','surface-container':'#f4ede1','surface-container-high':'#eee7db','primary-container':'#3f5f3b',success:'#4F7747'},fontFamily:{display:['Playfair Display'],body:['Manrope']}}}};
+</script>
+<style>
+body{background:#F6EFE3;color:#1e1b14}.artisan-shadow{box-shadow:0 12px 40px rgba(82,61,39,.08)}.botanical-divider{height:1px;background:linear-gradient(90deg,transparent,#E2D3BC 50%,transparent);margin:2rem 0}.status-amber{background:#FDF2D0;color:#855C0D}.status-olive{background:#E7F0E5;color:#284726}.status-bronze{background:#F7E7D5;color:#795939}.status-gold{background:#FFF3C4;color:#9E7D00}.status-leaf{background:#E9F5E6;color:#4F7747}.status-red{background:#fde8e8;color:#9C4A3D}
+</style>
 </head>
-<body class="bg-[#F6EFE3] text-[#2B2118]">
-  <main class="mx-auto max-w-7xl px-6 py-8">
-    <div class="mb-6 flex items-center justify-between">
-      <h1 class="text-4xl font-bold text-[#284726]">Admin Dashboard</h1>
-      <a href="/admin/requests" class="rounded-lg border px-4 py-2">Manage Requests</a>
+<body class="font-body overflow-x-hidden">
+<header class="bg-surface sticky top-0 z-50 border-b border-border-soft">
+  <div class="flex justify-between items-center w-full px-8 py-3 max-w-7xl mx-auto">
+    <div class="flex items-center gap-8"><span class="font-display text-3xl text-primary tracking-tight">FreshBasket</span><nav class="hidden md:flex gap-6 items-center"><a class="text-primary border-b-2 border-primary pb-1 font-bold text-xs tracking-widest" href="/admin">Overview</a><a class="text-text-muted hover:text-primary transition-colors text-xs tracking-widest" href="/admin/requests">Requests</a></nav></div>
+    <div class="flex items-center gap-3"><% if (currentUser) { %><span class="hidden md:inline rounded-full border border-border-soft bg-surface px-3 py-1 text-[11px] text-text-muted"><%= currentUser.email %> · <%= currentUser.role %></span><form action="/logout" method="post"><button type="submit" class="rounded-full bg-primary px-3 py-1 text-[11px] text-white">Logout</button></form><% } %></div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-8 py-8">
+<section class="bg-surface artisan-shadow rounded-xl overflow-hidden mb-6 flex flex-col lg:flex-row border border-border-soft">
+  <div class="p-10 flex-1 flex flex-col justify-center">
+    <span class="text-xs tracking-widest text-secondary mb-2">OPERATIONS CENTER</span>
+    <h1 class="font-display text-5xl text-primary mb-4">Harvest Operations</h1>
+    <p class="text-lg text-text-muted max-w-xl mb-8">Monitor today’s box requests, produce readiness, and fulfilment flow with artisanal precision.</p>
+    <div class="grid grid-cols-3 gap-8">
+      <div><div class="text-3xl font-display text-primary"><%= metrics.totalRequests %></div><div class="text-xs text-text-muted tracking-widest">Total Requests</div></div>
+      <div><div class="text-3xl font-display text-secondary"><%= metrics.pendingRequests %></div><div class="text-xs text-text-muted tracking-widest">Pending Review</div></div>
+      <div><div class="text-3xl font-display text-primary-container"><%= metrics.preparingRequests %></div><div class="text-xs text-text-muted tracking-widest">Preparing Today</div></div>
+    </div>
+  </div>
+  <div class="lg:w-1/3 h-64 lg:h-auto relative"><img alt="Produce" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpEirfUNZ0ZOI_feOV_2xRlOPivhM3GQMOiJac0JHabIzYauJ__JABButh3iY-_7UknuYDvIvPzc9bObAUTtqyIdDkakQvyUxPw9lukJrOmoF3pJ1zv7500-gYVBUtRiSKwPI2Vbxz-nXzqZX4FFHv-jNns3rWqjXZyDeGtLhHqw5r67StfkQfZp10pPqROOq04r-vJDU8Qfyq8X3sdmLEF3nCLyAsgDlqfK6pWlJHAkgYk6Qg8yp-bbzKl8YiYXw_LFiw8yJgnhfF"/><div class="absolute inset-0 bg-gradient-to-r from-surface via-transparent to-transparent lg:block hidden"></div></div>
+</section>
+
+<section class="mb-10">
+  <div class="flex items-center justify-between mb-4 px-2"><h2 class="font-display text-3xl text-primary">Fulfilment Pipeline</h2><a href="/admin/requests" class="text-primary flex items-center gap-1 text-xs tracking-widest hover:underline">Manage Requests <span class="material-symbols-outlined text-sm">arrow_forward</span></a></div>
+  <div class="flex flex-col md:flex-row items-center gap-4">
+    <% const d = Object.fromEntries(distribution.map((item) => [item.key, item])); %>
+    <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="text-[10px] text-text-muted mb-1 uppercase tracking-widest">Pending Review</div><div class="text-2xl font-display text-primary"><%= metrics.pendingRequests %></div><div class="h-1 w-full bg-[#ffdcbd] mt-3 rounded-full overflow-hidden"><div class="bg-secondary h-full" style="width:<%= d.Pending?.pct || 0 %>%"></div></div></div>
+    <span class="material-symbols-outlined text-[#E2D3BC] hidden md:block">chevron_right</span>
+    <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="text-[10px] text-text-muted mb-1 uppercase tracking-widest">Confirmed</div><div class="text-2xl font-display text-primary"><%= metrics.confirmedRequests %></div><div class="h-1 w-full bg-[#c7edbe] mt-3 rounded-full overflow-hidden"><div class="bg-primary h-full" style="width:<%= d.Confirmed?.pct || 0 %>%"></div></div></div>
+    <span class="material-symbols-outlined text-[#E2D3BC] hidden md:block">chevron_right</span>
+    <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="text-[10px] text-text-muted mb-1 uppercase tracking-widest">Preparing</div><div class="text-2xl font-display text-primary"><%= metrics.preparingRequests %></div><div class="h-1 w-full bg-[#fdd2aa] mt-3 rounded-full overflow-hidden"><div class="bg-secondary h-full" style="width:<%= d.Preparing?.pct || 0 %>%"></div></div></div>
+    <span class="material-symbols-outlined text-[#E2D3BC] hidden md:block">chevron_right</span>
+    <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="text-[10px] text-text-muted mb-1 uppercase tracking-widest">Ready</div><div class="text-2xl font-display text-primary"><%= metrics.readyRequests %></div><div class="h-1 w-full bg-[#ffdcbb] mt-3 rounded-full overflow-hidden"><div class="bg-[#5b380b] h-full" style="width:<%= d.Ready?.pct || 0 %>%"></div></div></div>
+    <span class="material-symbols-outlined text-[#E2D3BC] hidden md:block">chevron_right</span>
+    <div class="flex-1 w-full p-4 rounded-lg border border-border-soft bg-surface-container-low text-center artisan-shadow"><div class="text-[10px] text-text-muted mb-1 uppercase tracking-widest">Completed</div><div class="text-2xl font-display text-primary"><%= metrics.completedRequests %></div><div class="h-1 w-full bg-[#acd0a3] mt-3 rounded-full overflow-hidden"><div class="bg-success h-full" style="width:<%= d.Completed?.pct || 0 %>%"></div></div></div>
+  </div>
+</section>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+  <div class="lg:col-span-7">
+    <div class="flex items-center justify-between mb-6"><h3 class="font-display text-3xl text-primary">Recent Requests</h3><div class="flex gap-2"><a href="/admin/requests" class="px-3 py-1 bg-primary text-white rounded-full text-[10px] tracking-widest">ALL</a><a href="/admin/requests?status=Pending" class="px-3 py-1 bg-surface-container-high text-text-muted rounded-full text-[10px] tracking-widest">PENDING</a></div></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <% recentRequests.forEach(function(req) { %>
+        <% const statusClass = req.status === 'Pending' ? 'status-amber' : req.status === 'Confirmed' ? 'status-olive' : req.status === 'Preparing' ? 'status-bronze' : req.status === 'Ready' ? 'status-gold' : req.status === 'Completed' ? 'status-leaf' : 'status-red'; %>
+        <div class="bg-surface artisan-shadow border border-border-soft rounded-xl p-6 transition-transform hover:-translate-y-1">
+          <div class="flex justify-between items-start mb-4"><div><h4 class="text-lg font-bold"><%= req.customer_name %></h4><p class="text-text-muted text-[11px] tracking-widest"><%= req.delivery_suburb || 'N/A' %> • #<%= req.id %></p></div><span class="px-3 py-1 rounded-full text-[10px] tracking-widest <%= statusClass %>"><%= req.status %></span></div>
+          <div class="flex items-center justify-between mb-4 pb-4 border-b border-border-soft"><span class="text-text-muted"><%= req.box_size %> Harvest Box</span><span class="font-display text-2xl text-primary">$<%= Number(req.estimated_total).toFixed(2) %></span></div>
+          <div class="flex justify-between items-center"><div class="text-xs text-text-muted"><%= req.created_by_email || '' %></div><a href="/admin/requests?requestId=<%= req.id %>" class="text-[11px] tracking-widest text-primary hover:underline">REVIEW REQUEST</a></div>
+        </div>
+      <% }) %>
+      <% if (!recentRequests.length) { %><div class="bg-surface border border-border-soft rounded-xl p-6 text-text-muted">No requests yet.</div><% } %>
+    </div>
+  </div>
+
+  <div class="lg:col-span-5 space-y-8">
+    <div class="bg-surface-container-low border border-border-soft rounded-xl p-8 artisan-shadow">
+      <h3 class="font-display text-3xl text-primary mb-6">Most Selected Produce</h3>
+      <div class="space-y-3">
+        <% topProduceRows.forEach(function(item){ %>
+          <div class="flex items-center justify-between p-3 bg-surface border border-border-soft rounded-lg"><div class="font-bold text-primary"><%= item.name %></div><span class="text-xs px-2 py-1 rounded bg-primary/10 text-primary"><%= item.selectedCount %> picks</span></div>
+        <% }) %>
+        <% if (!topProduceRows.length) { %><p class="text-text-muted text-sm">No produce selections yet.</p><% } %>
+      </div>
     </div>
 
-    <section class="grid gap-4 md:grid-cols-5">
-      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Total</p><p class="text-2xl font-bold"><%= metrics.totalRequests %></p></div>
-      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Pending</p><p class="text-2xl font-bold"><%= metrics.pendingRequests %></p></div>
-      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Preparing</p><p class="text-2xl font-bold"><%= metrics.preparingRequests %></p></div>
-      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Completed</p><p class="text-2xl font-bold"><%= metrics.completedRequests %></p></div>
-      <div class="rounded-xl border bg-white p-4"><p class="text-xs">Cancelled</p><p class="text-2xl font-bold"><%= metrics.cancelledRequests %></p></div>
-    </section>
-
-    <section class="mt-8 grid gap-6 lg:grid-cols-2">
-      <div class="rounded-xl border bg-white p-4">
-        <h2 class="text-xl font-bold text-[#284726]">Recent Requests</h2>
-        <div class="mt-3 space-y-2 text-sm">
-          <% recentRequests.forEach(function(row){ %>
-            <div class="flex items-center justify-between rounded border p-2">
-              <span>#<%= row.id %> · <%= row.customer_name %> · <%= row.box_size %></span>
-              <span><%= row.status %></span>
-            </div>
+    <div class="bg-surface border-2 border-primary artisan-shadow rounded-xl p-8 relative overflow-hidden">
+      <div class="absolute top-0 right-0 p-4"><span class="material-symbols-outlined text-primary-container opacity-20 text-6xl rotate-12">shopping_basket</span></div>
+      <div class="relative z-10">
+        <span class="text-[10px] tracking-widest text-secondary">STATUS SNAPSHOT</span>
+        <h3 class="font-display text-3xl text-primary mt-1">Request Distribution</h3>
+        <div class="botanical-divider"></div>
+        <div class="space-y-3 text-sm">
+          <% distribution.forEach(function(item){ %>
+            <div class="flex items-center justify-between"><span><%= item.key %></span><span class="font-bold"><%= item.count %> (<%= item.pct %>%)</span></div>
           <% }) %>
-          <% if (!recentRequests.length) { %><p class="text-gray-500">No requests yet.</p><% } %>
         </div>
+        <div class="mt-8"><a href="/admin/requests" class="block w-full py-3 bg-primary text-white rounded-lg font-bold text-center tracking-widest text-xs">OPEN REQUEST BOARD</a></div>
       </div>
+    </div>
+  </div>
+</div>
+</main>
 
-      <div class="rounded-xl border bg-white p-4">
-        <h2 class="text-xl font-bold text-[#284726]">Most Selected Produce</h2>
-        <div class="mt-3 space-y-2 text-sm">
-          <% topProduceRows.forEach(function(row){ %>
-            <div class="flex items-center justify-between rounded border p-2">
-              <span><%= row.name %></span>
-              <strong><%= row.selectedCount %></strong>
-            </div>
-          <% }) %>
-          <% if (!topProduceRows.length) { %><p class="text-gray-500">No produce selections yet.</p><% } %>
-        </div>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
+<footer class="bg-surface-container-low border-t border-border-soft mt-8">
+  <div class="flex flex-col md:flex-row justify-between items-center px-8 py-5 max-w-7xl mx-auto"><div class="flex items-center gap-4 mb-3 md:mb-0"><span class="font-display text-2xl text-primary">FreshBasket</span><span class="text-text-muted">|</span><span class="text-text-muted text-xs tracking-widest">© 2024 Artisanal Operations Portal</span></div><div class="flex gap-8"><a class="text-text-muted hover:text-primary text-xs tracking-widest" href="#">Privacy</a><a class="text-text-muted hover:text-primary text-xs tracking-widest" href="#">Help Center</a></div></div>
+</footer>
+</body></html>
