@@ -23,7 +23,9 @@
   <style>
     body { background-color: #F6EFE3; }
     .custom-shadow { box-shadow: 0 12px 40px rgba(82, 61, 39, 0.08); }
+    .panel-shadow { box-shadow: 0 16px 36px rgba(64, 46, 28, 0.10); }
     .segmented-control-active { background-color: #5B380B; color: #FFF8EC; }
+    .botanical-divider { height: 1px; background: linear-gradient(90deg, transparent, #E2D3BC 50%, transparent); }
   </style>
 </head>
 <body class="font-body text-[#2B2118] antialiased">
@@ -37,18 +39,24 @@
   <main class="max-w-7xl mx-auto px-8 py-10">
     <form id="editForm" action="/requests/<%= request.id %>/edit" method="post" class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_22rem] gap-10 items-start">
       <section class="min-w-0">
+        <span class="text-xs tracking-[0.18em] text-secondary uppercase block mb-2">Pending Request Edit</span>
         <h1 class="font-display text-5xl text-primary mb-3">Modify Request #<%= request.id %></h1>
-        <p class="text-lg text-text-muted mb-8">Update your pending harvest box selection and delivery details.</p>
+        <p class="text-lg text-text-muted mb-8 max-w-2xl">Update your seasonal selection and delivery details, then save to apply changes to this request.</p>
+
+        <div class="botanical-divider mb-8"></div>
 
         <% if (errorMessage) { %>
-          <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700"><%= errorMessage %></div>
+          <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700 flex items-start gap-2">
+            <span class="material-symbols-outlined text-base">error</span>
+            <span><%= errorMessage %></span>
+          </div>
         <% } %>
 
-        <div class="mb-6 rounded-xl border bg-white p-4">
-          <label class="mb-2 block text-sm font-semibold text-secondary">Select Box Size</label>
+        <div class="mb-6 rounded-2xl border border-border-soft bg-white p-5 panel-shadow">
+          <label class="mb-2 block text-[11px] font-bold tracking-[0.12em] text-secondary uppercase">Select Box Size</label>
           <div class="flex p-1 bg-surface-variant rounded-xl border border-border-soft">
             <% ['Small', 'Medium', 'Family'].forEach(function(size) { %>
-              <button type="button" data-size="<%= size %>" class="size-btn flex-1 py-2 text-xs font-bold rounded-lg transition-all <%= request.boxSize === size ? 'segmented-control-active' : 'bg-transparent text-text-muted hover:bg-surface' %>"><%= size %></button>
+              <button type="button" data-size="<%= size %>" class="size-btn flex-1 h-10 text-xs font-bold rounded-lg transition-all <%= request.boxSize === size ? 'segmented-control-active' : 'bg-transparent text-text-muted hover:bg-surface' %>"><%= size %></button>
             <% }) %>
           </div>
           <input type="hidden" name="boxSize" id="boxSizeInput" value="<%= request.boxSize %>"/>
@@ -58,16 +66,16 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <% produceItems.forEach(function(item) { %>
             <% const selected = request.selectedItems.some(function(it){ return Number(it.produceItemId) === Number(item.id); }); %>
-            <article class="rounded-xl border bg-surface p-4 custom-shadow h-full flex flex-col">
+            <article class="rounded-2xl border border-border-soft bg-surface p-4 custom-shadow h-full flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/70">
               <div class="relative overflow-hidden rounded-lg mb-4 aspect-square">
                 <img src="<%= item.imageUrl %>" alt="<%= item.name %>" class="w-full h-full object-cover"/>
               </div>
               <div class="flex justify-between items-start mb-2 gap-2">
-                <h3 class="font-display text-2xl text-primary"><%= item.name %></h3>
-                <span class="font-display text-xl text-secondary">$<%= Number(item.price).toFixed(2) %><span class="text-sm font-normal text-text-muted">/<%= item.unitLabel %></span></span>
+                <h3 class="font-display text-[27px] leading-7 text-primary"><%= item.name %></h3>
+                <span class="font-display text-lg text-secondary whitespace-nowrap">$<%= Number(item.price).toFixed(2) %><span class="text-xs font-normal text-text-muted">/<%= item.unitLabel %></span></span>
               </div>
-              <p class="text-text-muted text-sm mb-4 min-h-[44px]"><%= item.description %></p>
-              <button type="button" class="toggle-item mt-auto w-full h-11 rounded-xl font-bold transition-colors flex items-center justify-center gap-2 <%= selected ? 'bg-primary/90 text-white' : 'bg-primary text-white hover:opacity-95' %>" data-id="<%= item.id %>" data-name="<%= item.name %>" data-price="<%= item.price %>" data-image="<%= item.imageUrl %>" data-selected="<%= selected ? '1' : '0' %>">
+              <p class="text-text-muted text-sm mb-4 min-h-[48px] leading-5"><%= item.description %></p>
+              <button type="button" class="toggle-item mt-auto w-full h-11 rounded-xl font-bold tracking-[0.02em] transition-colors flex items-center justify-center gap-2 <%= selected ? 'bg-primary/90 text-white' : 'bg-primary text-white hover:opacity-95' %>" data-id="<%= item.id %>" data-name="<%= item.name %>" data-price="<%= item.price %>" data-image="<%= item.imageUrl %>" data-selected="<%= selected ? '1' : '0' %>">
                 <span class="material-symbols-outlined text-sm">add</span> <%= selected ? 'Selected' : 'Add to Box' %>
               </button>
             </article>
@@ -76,7 +84,7 @@
       </section>
 
       <aside class="w-full md:sticky md:top-28">
-        <div class="bg-surface-container border border-border-soft p-6 rounded-2xl h-[calc(100vh-8rem)] flex flex-col">
+        <div class="bg-surface-container border border-border-soft p-6 rounded-2xl h-[calc(100vh-8rem)] flex flex-col panel-shadow">
           <h2 class="font-display text-3xl text-primary mb-1">Your Harvest Box</h2>
           <p class="text-sm text-text-muted mb-5">Editing pending request</p>
 
@@ -91,21 +99,21 @@
 
           <div class="space-y-3">
             <div>
-              <label class="mb-1 block text-sm font-semibold">Phone</label>
-              <input name="phone" value="<%= request.phone %>" required class="w-full rounded-xl border border-border-soft bg-white px-3 py-2"/>
+              <label class="mb-1 block text-[11px] font-bold tracking-[0.08em] uppercase text-secondary">Phone</label>
+              <input name="phone" value="<%= request.phone %>" required class="w-full h-10 rounded-xl border border-border-soft bg-white px-3 py-2 focus:border-primary focus:ring-0"/>
             </div>
             <div>
-              <label class="mb-1 block text-sm font-semibold">Delivery Suburb</label>
-              <input name="deliverySuburb" value="<%= request.suburb %>" required class="w-full rounded-xl border border-border-soft bg-white px-3 py-2"/>
+              <label class="mb-1 block text-[11px] font-bold tracking-[0.08em] uppercase text-secondary">Delivery Suburb</label>
+              <input name="deliverySuburb" value="<%= request.suburb %>" required class="w-full h-10 rounded-xl border border-border-soft bg-white px-3 py-2 focus:border-primary focus:ring-0"/>
             </div>
             <div>
-              <label class="mb-1 block text-sm font-semibold">Notes</label>
-              <textarea name="notes" rows="3" class="w-full rounded-xl border border-border-soft bg-white px-3 py-2"><%= request.notes || '' %></textarea>
+              <label class="mb-1 block text-[11px] font-bold tracking-[0.08em] uppercase text-secondary">Notes</label>
+              <textarea name="notes" rows="3" class="w-full rounded-xl border border-border-soft bg-white px-3 py-2 focus:border-primary focus:ring-0"><%= request.notes || '' %></textarea>
             </div>
           </div>
 
-          <button type="submit" class="mt-4 w-full rounded-xl bg-primary px-4 py-3 font-bold text-white">Save Changes</button>
-          <a href="/my-requests" class="mt-2 w-full rounded-xl border border-border-soft bg-white px-4 py-3 text-center text-sm font-bold text-primary">Cancel / Back to My Requests</a>
+          <button type="submit" class="mt-4 w-full h-11 rounded-xl bg-primary px-4 py-3 font-bold text-white hover:opacity-95">Save Changes</button>
+          <a href="/my-requests" class="mt-2 w-full h-11 rounded-xl border border-border-soft bg-white px-4 py-3 text-center text-sm font-bold text-primary hover:bg-surface">Cancel / Back to My Requests</a>
         </div>
       </aside>
     </form>
